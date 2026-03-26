@@ -32,6 +32,59 @@ El código fuente implementa una aproximación numérica de Pi mediante integrac
 - Reparte iteraciones entre hilos a partir del identificador de cada thread.
 - El volumen de trabajo es de 1.9e9.
 
+```c
+#include <stdio.h>
+#include <omp.h>
+
+static long num_pasos = 1.9e9;
+double paso;
+
+#define NUM_THREADS XX //Cambiamos "XX" por el número de hilos que se desea utilizar para la experimentación controlada.
+
+int main() {
+    int i, nthreads;
+    double pi, sum[NUM_THREADS];
+
+    paso = 1.0 / (double) num_pasos;
+
+    omp_set_num_threads(NUM_THREADS);
+
+    const double ST = omp_get_wtime();
+
+    #pragma omp parallel
+    {
+        int i, id, nthrds;
+        double x;
+
+        id = omp_get_thread_num();
+        nthrds = omp_get_num_threads();
+
+        if (id == 0)
+            nthreads = nthrds;
+
+        for (i = id, sum[id] = 0.0; i < num_pasos; i += nthrds) {
+            x = (i + 0.5) * paso;
+            sum[id] += 4.0 / (1.0 + x * x);
+        }
+    }
+
+    for (i = 0, pi = 0.0; i < nthreads; i++) {
+        pi += sum[i] * paso;
+    }
+
+    printf("pi = (%lf)\n", pi);
+
+    const double STOP = omp_get_wtime();
+    printf("Tiempo = %lf\n", (STOP - ST));
+
+    return 0;
+}
+```
+> [!TIP]
+> Puedes consultar la implementación completa en el repositorio:
+
+[pi_parallel.c en GitHub](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/pi_parallel.c)
+
 ### 2.2 Hardware del equipo
 
 Las pruebas se ejecutaron dentro las siguientes máquinas:
