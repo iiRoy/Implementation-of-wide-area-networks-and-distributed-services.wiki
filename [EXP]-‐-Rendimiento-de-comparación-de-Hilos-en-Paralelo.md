@@ -342,7 +342,7 @@ La gráfica nos permite ver diferentes tendencias interesantes:
 En otras palabras:
 
 - Hay una región donde agregar más hilos sí ayuda.
-- Una región donde el beneficio marginal se reduce.
+- Una región donde el beneficio de agregar más hilos se reduce.
 - Una región donde el exceso de hilos empieza a costar más de lo que aporta.
 
 ---
