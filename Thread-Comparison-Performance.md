@@ -101,6 +101,10 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 ### Peor resultado
 - **18.772750 s con 10 hilos**
 
+### Ejemplo de Ejecución
+
+https://youtu.be/yauKNg4bVy0
+
 ### Evolución
 
 La laptop ```A``` presenta este patrón:
@@ -132,6 +136,10 @@ Frente a su medición de 1 hilo, su mejor tiempo representa una mejora cercana a
 ### Peor resultado
 - **35.169669 s con 5 hilos**
 
+### Ejemplo de Ejecución
+
+https://youtu.be/fbqDXReNZVg
+
 ### Evolución
 
 La laptop ```B``` fue el caso más interesante del experimento:
@@ -157,6 +165,10 @@ La laptop ```B``` es quien muestra la **mejor aceleración global** del equipo. 
 
 ### Peor resultado
 - **23.25 s con 10 hilos**
+
+### Ejemplo de Ejecución
+
+https://youtu.be/xlr3IPeFYos
 
 ### Evolución
 
