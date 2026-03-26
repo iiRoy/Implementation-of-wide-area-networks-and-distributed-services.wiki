@@ -101,9 +101,12 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 ### Peor resultado
 - **18.772750 s con 10 hilos**
 
-### Ejemplo de Ejecución
+### Ejemplo Video de Ejecución
 
-[![Demo cálculo de Pi - Laptop A](https://img.youtube.com/vi/yauKNg4bVy0/0.jpg)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+> [!TIP]
+> Haz clic en la imagen para ver el video.
+
+[![Demo cálculo de Pi - Laptop A](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/Images/Capturas/LaptopA.png?raw=true)](https://www.youtube.com/watch?v=yauKNg4bVy0)
 
 ### Evolución
 
@@ -136,11 +139,12 @@ Frente a su medición de 1 hilo, su mejor tiempo representa una mejora cercana a
 ### Peor resultado
 - **35.169669 s con 5 hilos**
 
-### Ejemplo de Ejecución
+### Ejemplo Video de Ejecución
 
-## Video de ejecución del programa
+> [!TIP]
+> Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop B](https://img.youtube.com/vi/fbqDXReNZVg/0.jpg)](https://www.youtube.com/watch?v=fbqDXReNZVg)
+[![Demo cálculo de Pi - Laptop B](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/Images/Capturas/LaptopB.png?raw=true)](https://www.youtube.com/watch?v=fbqDXReNZVg)
 
 ### Evolución
 
@@ -168,9 +172,12 @@ La laptop ```B``` es quien muestra la **mejor aceleración global** del equipo. 
 ### Peor resultado
 - **23.25 s con 10 hilos**
 
-### Ejemplo de Ejecución
+### Ejemplo Video de Ejecución
 
-[![Demo cálculo de Pi - Laptop C](https://img.youtube.com/vi/xlr3IPeFYos/0.jpg)](https://www.youtube.com/watch?v=xlr3IPeFYos)
+> [!TIP]
+> Haz clic en la imagen para ver el video.
+
+[![Demo cálculo de Pi - Laptop C](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/Images/Capturas/LaptopC.png?raw=true)](https://www.youtube.com/watch?v=xlr3IPeFYos)
 
 ### Evolución
 
