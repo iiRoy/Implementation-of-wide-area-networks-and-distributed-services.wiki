@@ -103,7 +103,7 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 
 ### Ejemplo de Ejecución
 
-[![Demo cálculo de Pi - Laptop A](https://img.youtube.com/vi/yauKNg4bVy0/2.jpg)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+[![Demo cálculo de Pi - Laptop A](https://img.youtube.com/vi/yauKNg4bVy0/0.jpg)](https://www.youtube.com/watch?v=yauKNg4bVy0)
 
 ### Evolución
 
@@ -138,7 +138,9 @@ Frente a su medición de 1 hilo, su mejor tiempo representa una mejora cercana a
 
 ### Ejemplo de Ejecución
 
-https://youtu.be/fbqDXReNZVg
+## Video de ejecución del programa
+
+[![Demo cálculo de Pi - Laptop B](https://img.youtube.com/vi/fbqDXReNZVg/0.jpg)](https://www.youtube.com/watch?v=fbqDXReNZVg)
 
 ### Evolución
 
@@ -168,7 +170,7 @@ La laptop ```B``` es quien muestra la **mejor aceleración global** del equipo. 
 
 ### Ejemplo de Ejecución
 
-https://youtu.be/xlr3IPeFYos
+[![Demo cálculo de Pi - Laptop C](https://img.youtube.com/vi/xlr3IPeFYos/0.jpg)](https://www.youtube.com/watch?v=xlr3IPeFYos)
 
 ### Evolución
 
