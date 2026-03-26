@@ -1,5 +1,3 @@
-# Wiki de rendimiento: comparación de tiempos por número de threads en el cálculo de Pi
-
 > [!IMPORTANT]
 > Este experimento no busca encontrar "el mayor número de hilos posible", sino identificar el rango óptimo donde el paralelismo realmente mejora el rendimiento.
 
