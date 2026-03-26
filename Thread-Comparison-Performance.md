@@ -1,5 +1,7 @@
 # Wiki de rendimiento: comparación de tiempos por número de threads en el cálculo de Pi
 
+> [!IMPORTANT]
+> Este experimento no busca encontrar "el mayor número de hilos posible", sino identificar el rango óptimo donde el paralelismo realmente mejora el rendimiento.
 
 ## Abstract
 
@@ -46,6 +48,9 @@ Esto ya sugiere una base importante para interpretar resultados:
 - La laptop ```B``` tiene menos hilos lógicos.
 - La laptop ```C``` corre en Windows, mientras que la laptop ```A``` y ```B``` usan Linux.
 
+> [!NOTE]
+> Diferencias en frecuencia, arquitectura y sistema operativo influyen directamente en cómo escala el paralelismo.
+
 ---
 
 ## 3. Datos medidos
@@ -74,6 +79,9 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 | 5000 | 2.334864 | 2.541903 | 2.18 |
 | 7500 | 3.466168 | 2.729314 | 2.46 |
 | 10000 | 3.638604 | 3.451208 | 2.43 |
+
+> [!WARNING]
+> Los resultados dependen fuertemente del hardware, sistema operativo y condiciones de ejecución. No deben interpretarse como valores absolutos, sino como comparaciones relativas dentro del experimento.
 
 ---
 
@@ -291,6 +299,9 @@ En teoría, más hilos pueden repartir mejor el trabajo. En la práctica, aparec
 
 Cuando esos costes crecen más rápido que el beneficio del paralelismo, el tiempo empeora.
 
+> [!TIP]
+> Más hilos solo mejoran el rendimiento cuando el costo de coordinación es menor que el beneficio del paralelismo.
+
 ---
 
 ## 8.2 ¿Por qué 5 y 10 hilos salen tan mal?
@@ -304,6 +315,9 @@ Hipótesis posibles:
 - Frecuencia del procesador variando por perfil energético.
 - Compilación distinta entre corridas.
 - Una forma de medición no totalmente homogénea.
+
+> [!NOTE]
+> El comportamiento anómalo en 5 y 10 hilos aparece en los tres equipos, lo que sugiere un factor común más allá del hardware individual.
 
 ---
 
@@ -331,3 +345,6 @@ El experimento muestra que el rendimiento del cálculo paralelo de Pi depende fu
 - **La laptop ```C```** fue el más resistente en rangos de hilos extremadamente altos.
 - El rango **5–10 hilos** fue problemático para todos.
 - La zona más útil del experimento, en términos prácticos, parece estar entre **100 y 2000 hilos**.
+
+> [!CAUTION]
+> Aumentar el número de hilos más allá del rango óptimo puede degradar el rendimiento, incluso en hardware potente.
