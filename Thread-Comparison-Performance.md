@@ -327,7 +327,7 @@ Hipótesis posibles:
 Escala bien desde 20 hasta 750 hilos, luego se estabiliza y finalmente pierde eficiencia.
 
 ### Rodrigo
-Es quien mejor escala en el rango útil. Su mínimo en 1000 hilos indica que su máquina aprovecha más eficazmente el paralelismo antes de saturarse.
+Es la laptop con mejor escala en el rango útil. Su mínimo en 1000 hilos indica que su máquina aprovecha más eficazmente el paralelismo antes de saturarse.
 
 ### Álvaro
 Escala peor al principio, pero aguanta mejor en el rango más alto. Su comportamiento puede interpretarse como menos explosivo, pero más estable cuando el experimento entra en sobreparalelización extrema.
