@@ -18,7 +18,9 @@ Esta wiki analiza el rendimiento del programa paralelo de cálculo de Pi del equ
 - ¿Qué diferencias pueden atribuirse al hardware o al sistema operativo?
 - ¿Qué conclusiones metodológicas se pueden extraer del experimento?
 
+
 ![Ejemplo de ejecución](https://github.com/user-attachments/assets/a3d4c44d-9d6c-4892-b2c6-00d630683141)
+
 
 ---
 
