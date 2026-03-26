@@ -103,7 +103,7 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 
 ### Ejemplo de Ejecución
 
-[![Demo cálculo de Pi - Laptop A](https://img.youtube.com/vi/yauKNg4bVy0/3.jpg)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+[![Demo cálculo de Pi - Laptop A](https://img.youtube.com/vi/yauKNg4bVy0/2.jpg)](https://www.youtube.com/watch?v=yauKNg4bVy0)
 
 ### Evolución
 
