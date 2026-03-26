@@ -18,6 +18,8 @@ Esta wiki analiza el rendimiento del programa paralelo de cálculo de Pi del equ
 - ¿Qué diferencias pueden atribuirse al hardware o al sistema operativo?
 - ¿Qué conclusiones metodológicas se pueden extraer del experimento?
 
+![Ejemplo de ejecución](https://github.com/user-attachments/assets/a3d4c44d-9d6c-4892-b2c6-00d630683141)
+
 ---
 
 ## 2. Contexto experimental
@@ -131,6 +133,16 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 
 > [!WARNING]
 > Los resultados dependen fuertemente del hardware, sistema operativo y condiciones de ejecución. No deben interpretarse como valores absolutos, sino como comparaciones relativas dentro del experimento.
+
+### 3.2 Gráficas de Comparación
+
+<img width="600" height="371" alt="Desempeño de cálculo de Pi (100 hilos)" src="https://github.com/user-attachments/assets/f7333949-2900-404c-a89e-9170d6100f39" />
+
+<img width="600" height="371" alt="Desempeño de cálculo de Pi (1,000 hilos)" src="https://github.com/user-attachments/assets/c9d9720c-30f1-41e8-8fa2-a4c14e9e4f75" />
+
+<img width="600" height="371" alt="Desempeño de cálculo de Pi (10,000 hilos)" src="https://github.com/user-attachments/assets/2b1ffdc8-addd-4121-b5fa-c7271366af0d" />
+
+<img width="600" height="371" alt="Resultados por Persona" src="https://github.com/user-attachments/assets/718d42e4-98c1-4729-8f3d-51991239b8b4" />
 
 ---
 
