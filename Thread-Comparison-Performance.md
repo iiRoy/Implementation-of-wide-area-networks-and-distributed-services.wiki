@@ -81,9 +81,7 @@ int main() {
 }
 ```
 > [!TIP]
-> Puedes consultar la implementación completa en el repositorio:
-
-[pi_parallel.c en GitHub](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/pi_parallel.c)
+> Puedes consultar la implementación completa en el repositorio: [pi_parallel.c en GitHub](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/pi_parallel.c)
 
 ### 2.2 Hardware del equipo
 
