@@ -177,7 +177,7 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 > [!TIP]
 > Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop A](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/Images/Capturas/LaptopA.png?raw=true)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+[![Demo cálculo de Pi - Laptop A](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopA.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
 
 ### Evolución
 
@@ -215,7 +215,7 @@ Frente a su medición de 1 hilo, su mejor tiempo representa una mejora cercana a
 > [!TIP]
 > Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop B](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/Images/Capturas/LaptopB.png?raw=true)](https://www.youtube.com/watch?v=fbqDXReNZVg)
+[![Demo cálculo de Pi - Laptop B](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopB.png)](https://www.youtube.com/watch?v=fbqDXReNZVg)
 
 ### Evolución
 
@@ -248,7 +248,7 @@ La laptop ```B``` es quien muestra la **mejor aceleración global** del equipo. 
 > [!TIP]
 > Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop C](https://github.com/iiRoy/Threads-Comparison-Performance/blob/main/Threads%20Comparison%20Performance/Images/Capturas/LaptopC.png?raw=true)](https://www.youtube.com/watch?v=xlr3IPeFYos)
+[![Demo cálculo de Pi - Laptop C](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopC.png)](https://www.youtube.com/watch?v=xlr3IPeFYos)
 
 ### Evolución
 
