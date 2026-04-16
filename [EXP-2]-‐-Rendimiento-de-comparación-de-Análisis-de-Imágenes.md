@@ -5,8 +5,7 @@
 
 > Este trabajo evalúa el rendimiento de una implmentación paraleda de múltiples transformaciones a imágenes BMP de gran formato, analizando el comportamiento del tiempo de ejecicón en función del número de hilos en 4 entornos de Hardware distintos. El estudio examina la eficiencia de los dispositivos con paralelismo bajo diferentes configuraciones, identificando cuál es capaz de soportar las cargas en un menor tiempo.
 >
-> Los resultados muestran que de los 4 equipos evaluados, aquel que requirió la menor cantidad de tiempo y por ende es la más adecuada para gestionar los procesos a través de la red entre los 
-> Los resultados evidencian que el aumento del número de hilos no produce una mejora lineal en el tiempo de ejecución, debido a factores como la sobrecarga de gestión de hilos, la contención de recursos y las características del sistema subyacente. Se observa la existencia de un rango óptimo de paralelización, variable según el hardware, más allá del cual el rendimiento tiende a estabilizarse o incluso empeorar.
+> Los resultados muestran que de los 4 equipos evaluados, aquel que requirió la menor cantidad de tiempo y por ende es la más adecuada para gestionar los procesos a través de la red entre el Hardware con el que se cuenta, considerando también la diferencia de desempeños en base al número de hilos que se emplean para ejecutar el programa.
 >
 > Asimismo, el análisis comparativo entre sistemas pone de manifiesto la influencia significativa de la arquitectura del procesador, el sistema operativo y la configuración del entorno de ejecución en la eficiencia del programa paralelo.
 
