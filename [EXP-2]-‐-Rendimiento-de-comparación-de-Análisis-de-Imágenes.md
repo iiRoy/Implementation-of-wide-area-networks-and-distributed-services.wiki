@@ -202,167 +202,262 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 ## 5.1 Abigail
 
 ### Mejor resultado
-- **1.850639 s con 750 hilos**
+- **4.445678 s con 12 hilos en código 3**
 
 ### Peor resultado
-- **18.772750 s con 10 hilos**
+- **6.756379 s con 6 hilos en código 1**
 
 ### Ejemplo Video de Ejecución
 
-> [!TIP ACTUALIZAR]
+> [!TIP ACTUALIZAR]  
 > Haz clic en la imagen para ver el video.
 
 [![Demo cálculo de Pi - Laptop A](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopA.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
 
 ### Evolución
 
-La laptop ```A``` presenta este patrón:
+La laptop `A` presenta este patrón:
 
-1. Con **1 hilo**, empieza en **5.555951 s**, mejor que la laptop ```B``` y mucho mejor que la laptop ```C```.
-2. Al pasar a **5 y 10 hilos**, el rendimiento cae de forma fuerte.
-3. A partir de **20 hilos**, empieza una recuperación sostenida.
-4. Entre **100 y 2000 hilos**, entra en su zona más eficiente.
-5. Su pico óptimo ocurre en **750 hilos**.
-6. Después de **5000 hilos**, vuelve a empeorar con claridad.
+1. En general, los tiempos se mantienen en un rango relativamente estable entre **4.4 s y 6.7 s**.
+2. El **código 3** destaca claramente como el más eficiente en todos los niveles de hilos.
+3. Al pasar de **6 a 12 hilos**, se observa una mejora ligera en la mayoría de los códigos.
+4. Con **18 hilos**, el rendimiento tiende a estabilizarse o incluso empeorar ligeramente.
+5. No hay una mejora significativa al aumentar más allá de **12 hilos**, lo que indica un límite práctico de paralelización.
 
 ### Interpretación
 
-La laptop ```A``` tiene:
+La laptop `A` muestra:
 
-- Muy buen rendimiento base con poca contención,
-- Una penalización fuerte en configuraciones pequeñas-medias,
-- Ina buena estabilización en la zona alta.
+- Buen rendimiento general y consistente  
+- Beneficio moderado del paralelismo hasta cierto punto  
+- Limitaciones claras al escalar más allá de 12 hilos  
 
-Frente a su medición de 1 hilo, su mejor tiempo representa una mejora cercana al **66.7%**.
+El mejor resultado representa aproximadamente una mejora del **34%** respecto al peor caso.
 
 ---
 
 ## 5.2 Rodrigo
 
 ### Mejor resultado
-- **1.274770 s con 1000 hilos**
+- **4.394431 s con 6 hilos en código 3**
 
 ### Peor resultado
-- **35.169669 s con 5 hilos**
+- **6.361897 s con 6 hilos en código 4**
 
 ### Ejemplo Video de Ejecución
 
-> [!TIP]
+> [!TIP ACTUALIZAR]  
 > Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop B](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopB.png)](https://www.youtube.com/watch?v=fbqDXReNZVg)
+[![Demo cálculo de Pi - Laptop B](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopB.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
 
 ### Evolución
 
-La laptop ```B``` fue el caso más interesante del experimento:
+La laptop `B` presenta este patrón:
 
-1. Con **1 hilo**, registra **6.447261 s**.
-2. Con **5 hilos**, su tiempo sube hasta **35.169669 s**, el peor valor de toda la tabla.
-3. Con **10 hilos**, sigue muy alto: **25.513639 s**.
-4. A partir de **20 hilos**, empieza una mejora muy fuerte.
-5. Entre **50 y 2000 hilos**, es claramente el mejor del equipo en casi todos los puntos.
-6. Su mejor marca aparece en **1000 hilos**, con **1.274770 s**.
-7. Luego pierde eficiencia a partir de **5000 hilos**.
+1. Tiene un comportamiento muy similar a la laptop A, con tiempos entre **4.3 s y 6.3 s**.
+2. El **código 3** nuevamente es el más eficiente, especialmente con menor número de hilos.
+3. Al aumentar de **6 a 12 hilos**, hay mejoras en algunos códigos, pero no de forma consistente.
+4. Con **18 hilos**, el rendimiento tiende a estabilizarse o degradarse ligeramente.
+5. El escalamiento no es lineal, indicando overhead en la gestión de hilos.
 
 ### Interpretación
 
-La laptop ```B``` es quien muestra la **mejor aceleración global** del equipo. Frente a su tiempo con 1 hilo, mejora aproximadamente un **80.2%**.
+La laptop `B` presenta:
+
+- Buen rendimiento base  
+- Alta eficiencia con pocos hilos  
+- Menor beneficio al incrementar el paralelismo  
+
+La mejora entre el peor y mejor caso es cercana al **30%**, lo que sugiere optimización moderada.
 
 ---
 
 ## 5.3 Álvaro
 
 ### Mejor resultado
-- **2.18 s con 5000 hilos**
+- **4.293984 s con 12 hilos en código 3**
 
 ### Peor resultado
-- **23.25 s con 10 hilos**
+- **16.345496 s con 6 hilos en código 2 (y también código 3)**
 
 ### Ejemplo Video de Ejecución
 
-> [!TIP]
+> [!TIP ACTUALIZAR]  
 > Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop C](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopC.png)](https://www.youtube.com/watch?v=xlr3IPeFYos)
+[![Demo cálculo de Pi - Laptop C](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopC.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
 
 ### Evolución
 
-La laptop ```C``` muestra un perfil distinto:
+La laptop `C` presenta este patrón:
 
-1. Parte peor con **1 hilo**: **10.17 s**.
-2. También cae mucho con **5 y 10 hilos**.
-3. En **20 hilos** logra una bajada fuerte a **7.92 s**, siendo el mejor en ese punto.
-4. En la zona intermedia queda por detrás de la laptop ```B```.
-5. Desde **5000 hilos en adelante**, se convierte en el mejor del grupo.
-6. Su mejor valor es **2.18 s con 5000 hilos**, y además conserva bastante estabilidad en **7500** y **10000** hilos.
+1. Tiene una gran variabilidad en los tiempos, desde **~4.3 s hasta más de 16 s**.
+2. Con **6 hilos**, el rendimiento es muy bajo en varios códigos.
+3. Al aumentar a **12 hilos**, hay una mejora drástica, especialmente en el código 3.
+4. Con **18 hilos**, el rendimiento se mantiene estable o mejora ligeramente.
+5. El **código 3** muestra una optimización muy superior comparado con los demás.
 
 ### Interpretación
 
-La laptop ```C``` no tiene el mejor tiempo absoluto, pero sí muestra algo importante: **estabilidad en la cola alta del experimento**. Mientras la laptop ```A``` y ```B``` empeoran más allá de cierto punto, la laptop ```C``` mantiene tiempos relativamente compactos entre 5000 y 10000 hilos.
+La laptop `C` evidencia:
+
+- Alta dependencia del paralelismo  
+- Problemas de rendimiento con pocos hilos  
+- Gran mejora al alcanzar un nivel adecuado de concurrencia  
+
+El mejor caso mejora más del **70%** respecto al peor, indicando que esta laptop aprovecha mucho mejor múltiples hilos.
+
+---
+
+## 5.4 Humberto
+
+### Mejor resultado
+- **9.316715 s con 12 hilos en código 3**
+
+### Peor resultado
+- **15.41039 s con 6 hilos en código 4**
+
+### Ejemplo Video de Ejecución
+
+> [!TIP ACTUALIZAR]  
+> Haz clic en la imagen para ver el video.
+
+[![Demo cálculo de Pi - Laptop D](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopD.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+
+### Evolución
+
+La laptop `D` presenta este patrón:
+
+1. Es la más lenta en términos generales, con tiempos entre **9 s y 15 s**.
+2. Se observa una mejora clara al pasar de **6 a 12 hilos** en todos los códigos.
+3. Con **18 hilos**, el rendimiento se mantiene estable o empeora ligeramente.
+4. El **código 3** vuelve a ser el más eficiente.
+5. A diferencia de otras laptops, aquí el impacto del paralelismo es más evidente.
+
+### Interpretación
+
+La laptop `D` muestra:
+
+- Menor rendimiento base  
+- Mayor dependencia del uso de múltiples hilos  
+- Mejora significativa al alcanzar 12 hilos  
+
+La mejora entre el peor y mejor caso es de aproximadamente **40%**, lo que indica que el paralelismo ayuda, pero está limitado por el hardware.
 
 ---
 
 ## 6. Comparación directa entre los tres
 
-## 6.1 Quién gana en cada región
+## 6.1 Quién gana en cada código
 
-### Zona baja
-- **1 hilo**: gana **laptop ```A```**
-- **5 hilos**: gana **laptop ```B```**
-- **10 hilos**: gana **laptop ```A```**
-- **20 hilos**: gana **laptop ```A```**
+### Código 1
+**Mejor tiempo**
+- **6 hilo**: gana **laptop ```B```**
+- **12 hilos**: gana **laptop ```B```**
+- **18 hilos**: gana **laptop ```B```**
 
-### Zona media
-De **50 a 2000 hilos**, la **laptop ```B```** es la mejor. Gana en:
+**Peor tiempo**
+- **6 hilo**: es **laptop ```D```**
+- **12 hilos**: es **laptop ```D```**
+- **18 hilos**: es **laptop ```D```**
 
-- 50
-- 75
-- 100
-- 200
-- 500
-- 750
-- 1000
-- 1500
-- 2000
+### Código 2
+**Mejor tiempo**
+- **6 hilo**: gana **laptop ```B```**
+- **12 hilos**: gana **laptop ```B```**
+- **18 hilos**: gana **laptop ```B```**
 
-### Zona alta
+**Peor tiempo**
+- **6 hilo**: es **laptop ```C```**
+- **12 hilos**: es **laptop ```D```**
+- **18 hilos**: es **laptop ```D```**
 
-De **5000 a 10000 hilos**, la **laptop ```C```** es la mejor. Gana en:
-- 5000
-- 7500
-- 10000
+### Código 3
+**Mejor tiempo**
+- **6 hilo**: gana **laptop ```B```**
+- **12 hilos**: gana **laptop ```B```**
+- **18 hilos**: gana **laptop ```B```**
+
+**Peor tiempo**
+- **6 hilo**: es **laptop ```D```**
+- **12 hilos**: es **laptop ```D```**
+- **18 hilos**: es **laptop ```D```**
+
+### Código 4
+**Mejor tiempo**
+- **6 hilo**: gana **laptop ```A```**
+- **12 hilos**: gana **laptop ```A```**
+- **18 hilos**: gana **laptop ```A```**
+
+**Peor tiempo**
+- **6 hilo**: es **laptop ```D```**
+- **12 hilos**: es **laptop ```D```**
+- **18 hilos**: es **laptop ```D```**
 
 ---
 
-## 6.2 Mejor tiempo absoluto
+## 6.2 Mejor tiempo por código
 
-Ranking de mejores marcas personales:
+Considerando los **4 códigos evaluados**, el ranking de mejores tiempos absolutos queda:
 
-1. **Laptop ```B```** — **1.274770 s** en 1000 hilos.  
-2. **Laptop ```A```** — **1.850639 s** en 750 hilos. 
-3. **Laptop ```C```** — **2.18 s** en 5000 hilos.
+1. **Laptop `C`** — **4.293984 s** (Código 3, 12 hilos)  
+2. **Laptop `B`** — **4.394431 s** (Código 3, 6 hilos)  
+3. **Laptop `A`** — **4.445678 s** (Código 3, 12 hilos)  
+4. **Laptop `D`** — **9.316715 s** (Código 3, 12 hilos)  
+
+### Observaciones clave
+
+- El **Código 3** domina completamente el rendimiento en **todas las laptops**, siendo el mejor en cada caso.
+- Las laptops **A, B y C** tienen un rendimiento muy cercano (diferencias menores a 0.2 s).
+- La laptop **D** queda considerablemente por detrás, evidenciando limitaciones de hardware o arquitectura.
+- El mejor rendimiento general se alcanza típicamente con **12 hilos**, no con el máximo número probado.
 
 ---
 
-## 6.3 Rendimiento base con 1 hilo
+## 6.3 Rendimiento base (menor número de hilos evaluado)
 
-Con 1 hilo, el ranking es:
+Dado que en esta medición el mínimo fue **6 hilos**, el ranking base es:
 
-1. **Laptop ```A```** — 5.555951 s  
-2. **Laptop ```B```** — 6.447261 s  
-3. **Laptop ```C```** — 10.17 s
+1. **Laptop `B`** — **4.394431 s** (Código 3)  
+2. **Laptop `A`** — **4.628839 s** (Código 3)  
+3. **Laptop `D`** — **10.38 s** (Código 3)  
+4. **Laptop `C`** — **12.733079 s** (Código 1)  
 
-Esto muestra que el mejor rendimiento paralelo no coincide necesariamente con el mejor rendimiento secuencial.
+### Observaciones clave
+
+- La laptop **B** tiene el mejor rendimiento inicial, seguida muy de cerca por la **A**.
+- La laptop **C** presenta el peor desempeño base, lo que indica alta dependencia del paralelismo.
+- La laptop **D** mantiene un rendimiento intermedio, pero claramente más lento que A y B.
+- Nuevamente, el **Código 3** destaca incluso en escenarios de baja concurrencia.
+
+Esto refuerza que el rendimiento paralelo óptimo **no depende únicamente del hardware**, sino también de la implementación del código.
 
 ---
 
 ## 6.4 Estabilidad general
 
-Si observamos el comportamiento global:
+Analizando el comportamiento global a través de los 4 códigos:
 
-- **La laptop ```B```** es el más rápido en la mayor parte del rango útil.
-- **La laptop ```A```** tiene buen comportamiento general, pero con una curva menos agresiva.
-- **La laptop ```C```** arranca peor, pero resiste mejor en el rango extremo.
+- **Laptop `B`**
+  - Presenta el comportamiento más consistente.
+  - Mantiene tiempos bajos en casi todos los códigos.
+  - Es la más equilibrada entre rendimiento base y paralelo.
+
+- **Laptop `A`**
+  - Muy cercana a la laptop B en rendimiento.
+  - Ligera variabilidad, pero generalmente estable.
+  - Buen desempeño en todos los códigos sin caídas drásticas.
+
+- **Laptop `C`**
+  - Alta variabilidad entre códigos.
+  - Muy mal rendimiento con pocos hilos en algunos casos.
+  - Excelente rendimiento cuando el código está bien optimizado (Código 3).
+
+- **Laptop `D`**
+  - Rendimiento más bajo en general.
+  - Mejora clara al aumentar hilos, pero con límites evidentes.
+  - Mayor dependencia del paralelismo para alcanzar resultados aceptables.
 
 ---
 
