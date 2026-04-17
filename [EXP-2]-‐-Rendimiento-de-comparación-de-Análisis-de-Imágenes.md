@@ -187,12 +187,13 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 ### Hallazgos principales
 
 - **El código ```3``` requirió el menor tiempo de ejecución a través de los 4 dispositivos**.
+- **El código ```4``` obtuvó el mayor tiempo de ejecución** de los códigos probados.
 - **La laptop ```A``` logró el mejor tiempo** en el **Código 4**: **6.31s con 6 hilos, 5.97s con 12 hilos y 5.97s con 18 hilos**.
 - En general, **la laptop ```B``` cuenta con un mejor desempeño**.
 - **La laptop ```B``` obtiene el mejor tiempo en 3 de los 4 códigos probados**: Códigos **1**, **2** y **3**.
 - **La laptop ```B``` contó con el menor tiempo a de todas las pruebas**: **4.39s con 6 hilos, 4.29s con 12 hilos y 4.6s con 18 hilos**.
-- **Las laptop ```C``` y ```D```obtuvieron tiempos equiparables a través de las pruebas.
-- **La laptop ```D``` fue la más lenta en la gran mayoría de las pruebas.
+- **Las laptop ```C``` y ```D```obtuvieron tiempos equiparables** a través de las pruebas.
+- **La laptop ```D``` fue la más lenta** en la gran mayoría de las pruebas.
 - Las tres laptops muestran un comportamiento no lineal: **subir hilos no siempre mejora el tiempo**.
 
 ---
