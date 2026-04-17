@@ -284,10 +284,9 @@ La mejora entre el peor y mejor caso es cercana al **30%**, lo que sugiere optim
 
 ### Ejemplo Video de Ejecución
 
-> [!TIP ACTUALIZAR]  
 > Haz clic en la imagen para ver el video.
 
-[Screencast_20260416_125822.webm](https://github.com/user-attachments/assets/18ecfcca-3ff4-481a-abe4-9da48ac510fc)
+[Ejecución laptop C](https://github.com/user-attachments/assets/18ecfcca-3ff4-481a-abe4-9da48ac510fc)
 
 ### Evolución
 
