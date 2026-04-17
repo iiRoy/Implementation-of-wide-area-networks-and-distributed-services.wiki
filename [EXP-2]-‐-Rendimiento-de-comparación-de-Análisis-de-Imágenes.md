@@ -466,15 +466,13 @@ Analizando el comportamiento global a través de los 4 códigos:
 
 La gráfica nos permite ver diferentes tendencias interesantes:
 
-- Las tres curvas tienen un **descenso fuerte inicial** tras superar la zona problemática de 5–10 hilos.
-- Luego entran en una zona de **meseta baja**.
-- Finalmente aparece una **subida o degradación** en los rangos más altos, salvo que la laptop ```C``` la amortigua mejor.
+- En casi todos los códigos y dispositivos, se aprecia una mejora al pasar de 6 a 12 hilos, aunque no siempre es drástica.
+- Al llegar a 18 hilos, el rendimiento tiende a estabilizarse o incluso a degradarse ligeramente, lo cual indica que el sistema ya no puede aprovechar de forma productiva el incremento en concurrencia.
+- Las laptops A y B presentan curvas más planas, lo que refleja que ya son eficientes desde los 6 hilos y el margen de mejora es pequeño.
+- La laptop C muestra la mayor variación entre niveles de hilos: parte con tiempos muy altos en algunos códigos y baja considerablemente al llegar a 12 hilos, evidenciando una fuerte dependencia del paralelismo.
+- La laptop D mantiene una tendencia de mejora más suave pero constante de 6 a 12 hilos, siendo el incremento más pronunciado que en A y B, pero sin alcanzar sus niveles de rendimiento.
 
-En otras palabras:
-
-- Hay una región donde agregar más hilos sí ayuda.
-- Una región donde el beneficio de agregar más hilos se reduce.
-- Una región donde el exceso de hilos empieza a costar más de lo que aporta.
+En resumen, existe una región donde agregar hilos sí reduce el tiempo de ejecución, pero los beneficios se agotan rápidamente, y para este tipo de carga de trabajo la zona óptima se sitúa en torno a 12 hilos.
 
 ---
 
