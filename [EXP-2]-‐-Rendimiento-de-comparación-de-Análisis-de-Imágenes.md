@@ -247,10 +247,8 @@ El mejor resultado representa aproximadamente una mejora del **34%** respecto al
 
 ### Ejemplo Video de Ejecución
 
-> [!TIP ACTUALIZAR]  
-> Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop B](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopB.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+https://github.com/user-attachments/assets/8df338c9-b46e-435e-a88b-901514cc6303
 
 ### Evolución
 
