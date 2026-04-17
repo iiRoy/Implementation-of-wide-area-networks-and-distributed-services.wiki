@@ -54,7 +54,7 @@ Esto ya sugiere una base importante para interpretar resultados:
 - La laptop ```A``` parte con la CPU más fuerte.
 - La laptop ```B``` y ```C``` tienen la misma cantidad de hilos pero la ```C``` tiene el doble de memoria RAM.
 - La laptop ```D``` tiene menos hilos lógicos.
-- La laptop ```D``` corre en Ubuntu, mientras que la laptop ```A``` y ```B``` usan CachyOS, lo que puede variar los resultados.
+- La laptop ```D``` corre en Ubuntu, mientras que la laptop ```A```,```B``` y ```C``` usan CachyOS, lo que puede variar los resultados.
 
 > [!NOTE]
 > Diferencias en frecuencia, arquitectura y sistema operativo influyen directamente en cómo escala el paralelismo.
