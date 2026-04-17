@@ -495,17 +495,24 @@ Cuando estos costos crecen más rápido que el beneficio de dividir el trabajo, 
 
 ---
 
-## 8.2 ¿Por qué 5 y 10 hilos salen tan mal?
+## 8.2 ¿Por qué la laptop C tiene tan alta variabilidad?
 
-Los valores en 5 y 10 hilos son extrañamente altos para los tres equipos. Eso sugiere que no se trata solo de una diferencia de CPU, sino de una condición experimental compartida o de una interacción concreta entre el programa y la configuración usada.
-
+La laptop C presenta el rango más amplio de resultados del experimento, desde 8.32 s en su mejor caso (Código 3, 12 hilos) hasta 16.34 s en su peor caso (Código 2, 6 hilos). Esto se explica por una combinación de factores:
 Hipótesis posibles:
 
-- Afinidad de hilos mal distribuida.
-- Calentamiento insuficiente en algunas corridas.
-- Frecuencia del procesador variando por perfil energético.
-- Compilación distinta entre corridas.
-- Una forma de medición no totalmente homogénea.
+- Frecuencia base baja (2.3 GHz): cuando el código no explota bien el paralelismo, la laptop C no tiene velocidad de reloj suficiente para compensar, quedando muy por detrás de las laptops A y B que operan cerca de 4.6–4.8 GHz.
+- Cifrado del disco duro: La laptop C cuenta con un disco duro encriptado, el cuál afecta la velocidad de las lecturas en memoria a diferencia de las laptops A y B que no poseen un disco encriptado.
+
+
+## 8.2 ¿Por qué la laptop C tiene tan alta variabilidad?
+
+La laptop D presenta los tiempos más altos en prácticamente todas las pruebas. Sus limitaciones estructurales explican este comportamiento:
+
+- Procesador Intel i5-9300H de 9ª generación: es el hardware más antiguo del grupo, con menor IPC (instrucciones por ciclo) y menor caché L3 que los procesadores de las otras laptops.
+- Solo 8 hilos lógicos disponibles: mientras las laptops B y C disponen de 16 hilos, la laptop D se ve limitada a 8, lo cual restringe el paralelismo máximo alcanzable con las configuraciones de 12 y 18 hilos probadas, donde el sistema operativo debe multiplexar hilos sobre menos recursos lógicos.
+- Sistema operativo Ubuntu vs CachyOS: las laptops A, B y C utilizan CachyOS, una distribución Linux optimizada para rendimiento con un scheduler más agresivo. Ubuntu, en su configuración estándar, prioriza la estabilidad sobre la latencia, lo que puede traducirse en una planificación de hilos menos eficiente para cargas de trabajo de cómputo intensivo.
+
+A pesar de estas limitaciones, la laptop D sí muestra una mejora clara al pasar de 6 a 12 hilos, lo que confirma que el paralelismo le aporta beneficio real, aunque acotado por su arquitectura.
 
 > [!NOTE]
 > El comportamiento anómalo en 5 y 10 hilos aparece en los tres equipos, lo que sugiere un factor común más allá del hardware individual.
@@ -514,15 +521,47 @@ Hipótesis posibles:
 
 ## 9. Lectura por escalabilidad
 
-### Abigail
-Escala bien desde 20 hasta 750 hilos, luego se estabiliza y finalmente pierde eficiencia.
+La escalabilidad describe qué tan bien aprovecha cada laptop el incremento en el número de hilos. En este experimento se evaluaron tres niveles: 6, 12 y 18 hilos. A continuación se analiza el comportamiento de cada dispositivo a lo largo de esa progresión.
 
-### Rodrigo
-Es la laptop con mejor escala en el rango útil. Su mínimo en 1000 hilos indica que su máquina aprovecha más eficazmente el paralelismo antes de saturarse.
+## 9. Lectura por escalabilidad
 
-### Álvaro
-Escala peor al principio, pero aguanta mejor en el rango más alto. Su comportamiento puede interpretarse como menos explosivo, pero más estable cuando el experimento entra en sobreparalelización extrema.
+### Laptop A — Abigail (AMD Ryzen 5 7535HS)
 
+La laptop A presenta una escalabilidad moderada y predecible. Al pasar de 6 a 12 hilos se observa una mejora real en todos los códigos, siendo la más notable en el Código 3 (de 4.63 s a 4.45 s) y en el Código 4 (de 6.31 s a 5.97 s). Sin embargo, al aumentar a 18 hilos el rendimiento se estanca o retrocede ligeramente en todos los casos.
+Esto es coherente con su hardware: el Ryzen 5 7535HS tiene 6 núcleos físicos y 12 hilos lógicos, por lo que 12 hilos representa su punto de saturación natural. Ir más allá no agrega capacidad real de cómputo, solo overhead de gestión.
+
+Rango útil de paralelismo: 6 a 12 hilos.
+
+### Laptop B — Rodrigo (AMD Ryzen 7 6800HS)
+
+La laptop B es la que mejor combina rendimiento base con escalabilidad controlada. Ya desde los 6 hilos obtiene los mejores tiempos del grupo en los Códigos 1, 2 y 3. Al pasar a 12 hilos mejora de forma consistente, alcanzando su mejor resultado absoluto de 4.29 s en el Código 3. Con 18 hilos la degradación es mínima, manteniéndose muy cerca del mínimo.
+Su Ryzen 7 6800HS con 8 núcleos físicos y 16 hilos lógicos le da un margen más amplio antes de saturarse, lo que explica por qué escala mejor que la laptop A y no se penaliza tanto con 18 hilos.
+
+Rango útil de paralelismo: 6 a 12 hilos, con degradación mínima a 18.
+
+### Laptop C — Álvaro (Intel i7-11800H)
+
+La laptop C es el caso más extremo en términos de escalabilidad. Con 6 hilos registra los tiempos más altos del experimento en los Códigos 1, 2 y 4, pero al llegar a 12 hilos experimenta las mejoras más drásticas de todo el grupo. En el Código 3 pasa de 9.64 s a 8.32 s, y en el Código 2 de 16.34 s a 12.53 s, una reducción de más del 23% solo por duplicar los hilos.
+Con 18 hilos, el rendimiento se estabiliza o retrocede ligeramente, siguiendo el patrón general del experimento. Su i7-11800H tiene 8 núcleos físicos y 16 hilos lógicos, pero su frecuencia base de 2.3 GHz lo penaliza severamente cuando el paralelismo no es suficiente para compensarla. Esta laptop depende más que ninguna otra de tener una configuración de hilos adecuada para rendir competitivamente.
+
+Rango útil de paralelismo: 12 hilos. Con 6 hilos su rendimiento cae drásticamente.
+
+### Laptop D — Humberto (Intel i5-9300H)
+
+La laptop D presenta la escalabilidad más limitada del grupo, condicionada por su hardware más antiguo. Aun así, la mejora de 6 a 12 hilos es la más pronunciada en términos relativos dentro de su propio rango: en el Código 3 pasa de 10.38 s a 9.32 s, y en el Código 4 de 15.41 s a 13.44 s, representando reducciones de aproximadamente 10% y 13% respectivamente.
+Con 18 hilos el rendimiento se degrada en todos los códigos, lo cual es especialmente significativo dado que esta laptop solo dispone de 8 hilos lógicos. Ejecutar 18 hilos sobre 8 recursos lógicos implica una multiplexación forzada que genera más overhead del que el hardware puede absorber.
+
+Rango útil de paralelismo: estrictamente 12 hilos. A 18 hilos el rendimiento empeora de forma consistente.
+
+
+### Comparativa de Escalabilidad
+
+| Laptop | Mejora 6->12 | Comportamiento a 18 hilos | Rango óptimo  |
+|------ |----------|----------|-----------|
+| A     | Moderada | Estancamiento leve | 12 hilos |
+| B    | Consistente | Degradación mínima | 12 hilos |
+| C    | Muy pronunciada | Estancamiento leve | 12 hilos | 
+| D    | Pronunciada | Degradación clara | 12 hilos | 
 ---
 
 ## 10. Conclusiones
