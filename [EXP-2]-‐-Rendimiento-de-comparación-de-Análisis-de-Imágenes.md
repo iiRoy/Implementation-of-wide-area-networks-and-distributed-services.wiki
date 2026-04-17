@@ -156,9 +156,9 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 ### 3.1.2 - Código 3 - Autor: Álvaro
 | Hilos | Laptop A | Laptop B | Laptop C  | Laptop D  |
 |------ |----------|----------|-----------|-----------|
-| 6     | 4.628839 | 4.394431 | 16.345496 | 10.38     |
-| 12    | 4.445678 | 5.824348 | 4.293984  | 9.316715  |
-| 18    | 4.764074 | 5.969099 | 4.596213  | 10.115505 |
+| 6     | 4.628839 | 4.394431 | 9.637225  | 10.38     |
+| 12    | 4.445678 | 4.293984 | 8.323193  | 9.316715  |
+| 18    | 4.764074 | 4.596213 | 9.12827   | 10.115505 |
 
 ### 3.1.2 - Código 4 - Autor: Humberto
 | Hilos | Laptop A | Laptop B | Laptop C  | Laptop D  |
@@ -240,7 +240,7 @@ El mejor resultado representa aproximadamente una mejora del **34%** respecto al
 ## 5.2 Rodrigo
 
 ### Mejor resultado
-- **4.394431 s con 6 hilos en código 3**
+- **4.293984 s con 12 hilos en código 3**
 
 ### Peor resultado
 - **6.361897 s con 6 hilos en código 4**
@@ -277,10 +277,10 @@ La mejora entre el peor y mejor caso es cercana al **30%**, lo que sugiere optim
 ## 5.3 Álvaro
 
 ### Mejor resultado
-- **4.293984 s con 12 hilos en código 3**
+- **8.323193 s con 12 hilos en código 3**
 
 ### Peor resultado
-- **16.345496 s con 6 hilos en código 2 (y también código 3)**
+- **16.345496 s con 6 hilos en código 2**
 
 ### Ejemplo Video de Ejecución
 
@@ -402,15 +402,15 @@ La mejora entre el peor y mejor caso es de aproximadamente **40%**, lo que indic
 
 Considerando los **4 códigos evaluados**, el ranking de mejores tiempos absolutos queda:
 
-1. **Laptop `C`** — **4.293984 s** (Código 3, 12 hilos)  
-2. **Laptop `B`** — **4.394431 s** (Código 3, 6 hilos)  
-3. **Laptop `A`** — **4.445678 s** (Código 3, 12 hilos)  
+1. **Laptop `B`** — **4.293984 s** (Código 3, 12 hilos)  
+2. **Laptop `A`** — **4.445678 s** (Código 3, 6 hilos)  
+3. **Laptop `C`** — **8.323193 s** (Código 3, 12 hilos)  
 4. **Laptop `D`** — **9.316715 s** (Código 3, 12 hilos)  
 
 ### Observaciones clave
 
 - El **Código 3** domina completamente el rendimiento en **todas las laptops**, siendo el mejor en cada caso.
-- Las laptops **A, B y C** tienen un rendimiento muy cercano (diferencias menores a 0.2 s).
+- Las laptops A y B tienen un rendimiento muy cercano entre sí (diferencia de ~0.15 s), mientras que las laptops C y D quedan significativamente por detrás.
 - La laptop **D** queda considerablemente por detrás, evidenciando limitaciones de hardware o arquitectura.
 - El mejor rendimiento general se alcanza típicamente con **12 hilos**, no con el máximo número probado.
 
@@ -480,16 +480,15 @@ En resumen, existe una región donde agregar hilos sí reduce el tiempo de ejecu
 
 ## 8.1 ¿Por qué más hilos no siempre significa menos tiempo?
 
-En teoría, más hilos pueden repartir mejor el trabajo. En la práctica, aparecen costes adicionales:
+En teoría, distribuir el trabajo entre más hilos debería reducir el tiempo de ejecución de forma proporcional. En la práctica, el procesamiento de imágenes BMP con OpenMP introduce costos adicionales que limitan ese beneficio:
 
-- Creación y gestión de hilos.
-- Sincronización.
-- Planificación del sistema operativo.
-- Uso de caché.
-- Contención de memoria.
-- Dobrecarga del runtime de OpenMP.
+- Contención de memoria: las transformaciones de imágenes son operaciones intensivas en lectura y escritura. Con muchos hilos accediendo simultáneamente a grandes bloques de memoria (las imágenes BMP de gran formato), se incrementa la presión sobre el ancho de banda del bus de memoria, generando esperas.
+- Saturación de núcleos físicos: ninguna laptop del equipo supera los 8 núcleos físicos. Ejecutar 18 hilos implica que el sistema operativo debe multiplexarlos sobre menos núcleos reales, introduciendo cambios de contexto que consumen tiempo sin hacer trabajo útil.
+- Sobrecarga del runtime de OpenMP: la distribución de iteraciones entre hilos, las barreras de sincronización implícitas al final de cada región paralela y la gestión del pool de hilos tienen un costo que crece con el número de hilos activos.
+- Falsa compartición de caché (false sharing): cuando hilos adyacentes escriben en posiciones de memoria cercanas pero distintas, los núcleos pueden invalidarse mutuamente las líneas de caché, forzando recargas innecesarias y degradando el rendimiento.
+- I/O secuencial de archivos: la lectura y escritura de archivos BMP mediante fopen/fgetc/fputc no se paraleliza. Esta porción secuencial del programa limita la ganancia máxima posible del paralelismo, en línea con la Ley de Amdahl.
 
-Cuando esos costes crecen más rápido que el beneficio del paralelismo, el tiempo empeora.
+Cuando estos costos crecen más rápido que el beneficio de dividir el trabajo, el tiempo total aumenta en lugar de disminuir, lo cual explica por qué pasar de 12 a 18 hilos no mejoró los resultados en ninguna de las laptops evaluadas.
 
 > [!TIP]
 > Más hilos solo mejoran el rendimiento cuando el costo de coordinación es menor que el beneficio del paralelismo.
