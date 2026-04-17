@@ -287,7 +287,7 @@ La mejora entre el peor y mejor caso es cercana al **30%**, lo que sugiere optim
 > [!TIP ACTUALIZAR]  
 > Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop C](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopC.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+[Screencast_20260416_125822.webm](https://github.com/user-attachments/assets/18ecfcca-3ff4-481a-abe4-9da48ac510fc)
 
 ### Evolución
 
@@ -556,25 +556,28 @@ Rango útil de paralelismo: estrictamente 12 hilos. A 18 hilos el rendimiento em
 
 ### Comparativa de Escalabilidad
 
-| Laptop | Mejora 6->12 | Comportamiento a 18 hilos | Rango óptimo  |
+| Laptop | Mejora 6-->12 | Comportamiento a 18 hilos | Rango óptimo  |
 |------ |----------|----------|-----------|
 | A     | Moderada | Estancamiento leve | 12 hilos |
 | B    | Consistente | Degradación mínima | 12 hilos |
 | C    | Muy pronunciada | Estancamiento leve | 12 hilos | 
 | D    | Pronunciada | Degradación clara | 12 hilos | 
+
+
+El dato más relevante de esta tabla es que los 4 dispositivos convergen en 12 hilos como punto óptimo, independientemente de su arquitectura, sistema operativo o cantidad de núcleos disponibles. Esto sugiere que el límite no está impuesto únicamente por el hardware, sino también por la naturaleza de la carga de trabajo: las transformaciones de imágenes BMP con OpenMP, tal como están implementadas, no escalan más allá de ese umbral de forma productiva.
+
 ---
 
 ## 10. Conclusiones
 
 ### Conclusión general
-El experimento muestra que el rendimiento del cálculo paralelo de Pi depende fuertemente del equipo y de la cantidad de hilos usada. No existe una única configuración óptima para todos.
+El experimento confirma que el paralelismo tiene rendimientos decrecientes: existe un punto óptimo de concurrencia más allá del cual agregar hilos genera más overhead del que aporta beneficio. Para esta carga de trabajo específica, ese punto se ubicó consistentemente en 12 hilos en los 4 dispositivos evaluados.
 
 ### Conclusiones específicas
-- **La laptop ```B```** obtuvo el mejor rendimiento global del equipo.
-- **La laptop ```A```** fue la mejor con 1 hilo y mostró una mejora consistente en el rango medio.
-- **La laptop ```C```** fue el más resistente en rangos de hilos extremadamente altos.
-- El rango **5–10 hilos** fue problemático para todos.
-- La zona más útil del experimento, en términos prácticos, parece estar entre **100 y 2000 hilos**.
-
-> [!CAUTION]
-> Aumentar el número de hilos más allá del rango óptimo puede degradar el rendimiento, incluso en hardware potente.
+- **La laptop ```B```** obtuvo el mejor rendimiento global, siendo la más consistente a través de todos los códigos y niveles de hilos. Su combinación de alta frecuencia (4.79 GHz), 8 núcleos físicos y CachyOS la posiciona como el candidato más adecuado para actuar como nodo maestro en la etapa de transformaciones distribuidas.
+- **La laptop ```A```** es la segunda mejor opción, con tiempos muy cercanos a los de la laptop B y un comportamiento estable en todas las pruebas. Es un candidato sólido como nodo esclavo de alto rendimiento.
+- **La laptop ```C```** mostró el mayor rango de variabilidad del experimento, con resultados que van desde competitivos hasta los peores registrados. Su dependencia del paralelismo la hace predecible únicamente cuando se garantiza una configuración de hilos adecuada. Puede integrarse como nodo esclavo, siempre que opere con al menos 12 hilos.
+- **La laptop ```D```** fue la más lenta en términos absolutos en prácticamente todas las pruebas, limitada por su hardware más antiguo y su menor cantidad de hilos lógicos disponibles. Puede participar en la red como nodo esclavo para tareas de menor carga, pero no es recomendable asignarle trabajos de alta demanda computacional.
+- El número óptimo de hilos para esta carga de trabajo fue 12 en todos los dispositivos, independientemente de su arquitectura o sistema operativo.
+- Aumentar a 18 hilos no produjo mejoras en ningún caso y en varios dispositivos empeoró el rendimiento, confirmando que el overhead de gestión supera el beneficio del paralelismo adicional.
+- La mejora al pasar de 6 a 12 hilos fue real y consistente en todos los dispositivos, con ganancias que van desde un 5% en la laptop B hasta más de un 20% en la laptop C.
