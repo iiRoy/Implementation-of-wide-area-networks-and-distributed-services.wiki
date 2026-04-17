@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> Este experimento busca comparar el desempeño de los múltiples dispositivos del equipo para identificar cuál sería el "amo" y los "esclavor" para llevar a cabo la transformación de imágenes.
+> Este experimento busca comparar el desempeño de los múltiples dispositivos del equipo para identificar cuál sería el "amo" y los "esclavos" para llevar a cabo la transformación de imágenes.
 
 ## Abstract
 
