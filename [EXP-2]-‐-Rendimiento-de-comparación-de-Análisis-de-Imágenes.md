@@ -248,10 +248,7 @@ El mejor caso mejora más del **70%** respecto al peor, indicando que esta lapto
 
 ### Ejemplo Video de Ejecución
 
-> [!TIP ACTUALIZAR]  
-> Haz clic en la imagen para ver el video.
-
-[](https://github.com/user-attachments/assets/9474ccdd-c41a-4150-bed2-e2a0eb4fc131)
+(https://github.com/user-attachments/assets/9474ccdd-c41a-4150-bed2-e2a0eb4fc131)
 
 ### Evolución
 
