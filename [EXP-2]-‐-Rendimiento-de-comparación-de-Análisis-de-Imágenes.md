@@ -17,8 +17,7 @@ Esta wiki analiza el rendimiento de las laptops del equipo al ejecutar transform
 - ¿Cuál de los códigos empleados requiere el menor tiempo de ejecución?
 - De los dispositivos del equipo, ¿cuál es el mejor candidato para las pruebas de transformaciones finales?
 
-<img width="1280" height="576" alt="image" src="https://github.com/user-attachments/assets/e3e2eb73-00e6-47ba-b2af-71f21debc49b" />
-
+<img width="1280" height="576" alt="WhatsApp Image 2026-04-16 at 1 00 23 PM" src="https://github.com/user-attachments/assets/017347db-426d-455c-8c0b-ae950fcb5627" />
 
 ---
 
