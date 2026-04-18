@@ -143,10 +143,7 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 
 ### Ejemplo Video de Ejecución
 
-> [!TIP ACTUALIZAR]  
-> Haz clic en la imagen para ver el video.
-
-[![Demo cálculo de Pi - Laptop A](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopA.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+https://github.com/user-attachments/assets/d65c6b10-dce5-41f9-9d6b-6221d52c65ae
 
 ### Evolución
 
