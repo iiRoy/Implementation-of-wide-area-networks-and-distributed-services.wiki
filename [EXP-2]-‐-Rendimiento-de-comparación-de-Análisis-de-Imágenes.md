@@ -251,7 +251,7 @@ El mejor caso mejora más del **70%** respecto al peor, indicando que esta lapto
 > [!TIP ACTUALIZAR]  
 > Haz clic en la imagen para ver el video.
 
-[![Demo cálculo de Pi - Laptop D](https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/blob/main/Threads%20Comparison%20Performance/Images/LaptopD.png)](https://www.youtube.com/watch?v=yauKNg4bVy0)
+[](https://github.com/user-attachments/assets/9474ccdd-c41a-4150-bed2-e2a0eb4fc131)
 
 ### Evolución
 
