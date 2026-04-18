@@ -13,7 +13,7 @@ El objetivo central es **analizar imágenes en formato `.bmp`** y aplicar algori
 
 A través de las actividades compartidas se podrá ver los avances y diferentes resultados obtenidos de las diferentes actividades del curso.
 
-##Lista de actividades
+### Lista de actividades
 - (EXP1) Threads Comparison Performance
 - (EXP 2) Image Analysis Comparison Performance
 
