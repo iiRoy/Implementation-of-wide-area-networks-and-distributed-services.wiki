@@ -60,6 +60,7 @@ Esto ya sugiere una base importante para interpretar resultados:
 ### 2.3 Codigos utilizados
 
 | Persona | Link a código |
+|---------|---------------|
 | Abigail | https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/tree/main/(EXP%202)%20Image%20Analysis%20Comparison%20Performance/Abigail |
 | Rodrigo | https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/tree/main/(EXP%202)%20Image%20Analysis%20Comparison%20Performance/Rodrigo |
 | Álvaro | https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/tree/main/(EXP%202)%20Image%20Analysis%20Comparison%20Performance/Alvaro |
