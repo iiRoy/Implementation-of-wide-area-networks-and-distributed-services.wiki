@@ -57,6 +57,14 @@ Esto ya sugiere una base importante para interpretar resultados:
 > [!NOTE]
 > Diferencias en frecuencia, arquitectura y sistema operativo influyen directamente en cómo escala el paralelismo.
 
+### 2.3 Codigos utilizados
+
+| Persona | Link a código |
+| Abigail | https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/tree/main/(EXP%202)%20Image%20Analysis%20Comparison%20Performance/Abigail |
+| Rodrigo | https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/tree/main/(EXP%202)%20Image%20Analysis%20Comparison%20Performance/Rodrigo |
+| Álvaro | https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/tree/main/(EXP%202)%20Image%20Analysis%20Comparison%20Performance/Alvaro |
+| Humberto | https://github.com/iiRoy/Implementation-of-wide-area-networks-and-distributed-services/tree/main/(EXP%202)%20Image%20Analysis%20Comparison%20Performance/Humberto%20(Original) |
+
 ---
 
 ## 3. Datos medidos
