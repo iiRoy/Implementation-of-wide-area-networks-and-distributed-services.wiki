@@ -101,13 +101,14 @@ Se midieron los siguientes tiempos para estas cantidades de hilos:
 
 ### 3.2 Gráficas de Comparación
 
-<img width="600" height="371" alt="Desempeño de cálculo de Pi (100 hilos)" src="https://github.com/user-attachments/assets/f7333949-2900-404c-a89e-9170d6100f39" />
+<img width="464" height="289" alt="Comparación de resultados en codigo de Abigail con diferentes hilos usados" src="https://github.com/user-attachments/assets/09ffde3e-51ac-49c9-ac13-c10e320a8f43" />
 
-<img width="600" height="371" alt="Desempeño de cálculo de Pi (1,000 hilos)" src="https://github.com/user-attachments/assets/c9d9720c-30f1-41e8-8fa2-a4c14e9e4f75" />
+<img width="464" height="289" alt="Comparación de resultados en codigo de Rodrigo con diferentes hilos usados" src="https://github.com/user-attachments/assets/1915ec1b-f6e2-4713-8af2-834a002397d3" />
 
-<img width="600" height="371" alt="Desempeño de cálculo de Pi (10,000 hilos)" src="https://github.com/user-attachments/assets/2b1ffdc8-addd-4121-b5fa-c7271366af0d" />
+<img width="464" height="289" alt="Comparación de resultados en codigo de Alvaro con diferentes hilos usados" src="https://github.com/user-attachments/assets/31c68a51-d342-4ea6-b29b-cff9225b782a" />
 
-<img width="600" height="371" alt="Resultados por Persona" src="https://github.com/user-attachments/assets/718d42e4-98c1-4729-8f3d-51991239b8b4" />
+<img width="464" height="289" alt="Comparación de resultados en codigo de Humberto con diferentes hilos usados" src="https://github.com/user-attachments/assets/93b919c5-b18a-4a7f-bd5f-20ba6e52360f" />
+
 
 ---
 
