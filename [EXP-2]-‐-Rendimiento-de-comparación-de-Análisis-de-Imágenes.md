@@ -31,11 +31,6 @@ Se usaron 4 códigos fuente implementando cada uno las mismas 8 funciones de tra
 - Reparte iteraciones entre hilos a partir del identificador de cada thread.
 - El trabajo para cada código constó de aplicar las 8 transformaciones a 3 imágenes BMP de gran formato.
 
-A continuación se muestra el código para la función de espejo horizontal a color (no se muestran todas las transformaciones de imágenes debido a que hay diferencias entre las de los integrantes y requieren ~80 líneas de código cada una).
-
-> [!TIP]
-> Se pueden consultar los 4 códigos de los integrantes del equipo en el siguiente Drive: # VERIFICAR SI ESTA IDEA ESTÁ BIEN
-
 ### 2.2 Hardware del equipo
 
 Las pruebas se ejecutaron dentro las siguientes máquinas:
