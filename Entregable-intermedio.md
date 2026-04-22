@@ -1,1 +1,114 @@
-# 1.1 Algo
+> [!IMPORTANT]
+> Este proyecto tiene como propósito desarrollar una aplicación con interfaz gráfica que permita al usuario arrastrar hasta 10 imágenes BMP, seleccionar un tipo de procesamiento para el conjunto y generar automáticamente los archivos de salida con la nomenclatura solicitada. Además de implementar la funcionalidad, la wiki documenta la relación entre los elementos visuales de la interfaz y los procesos internos de transformación de imágenes.
+
+## Abstract
+
+> Este trabajo documenta el desarrollo de una aplicación para el procesamiento de imágenes BMP a partir de una interfaz gráfica orientada a la interacción directa con el usuario. La aplicación permite cargar múltiples imágenes mediante arrastre, seleccionar una transformación para el conjunto de archivos y ejecutar el procesamiento correspondiente utilizando como base las rutinas desarrolladas previamente en lenguaje C.
+>
+> El sistema retoma las transformaciones implementadas en la actividad anterior y las integra dentro de una interfaz que facilita su uso, organización y ejecución. Además, se establece una convención de nombrado para los archivos de salida, de modo que cada imagen procesada conserve el nombre original acompañado de un acrónimo representativo de la transformación aplicada.
+>
+> Asimismo, esta wiki describe la conexión entre los componentes gráficos y los procesos internos del programa, detallando qué acción detona cada elemento visual dentro de la aplicación. Finalmente, se incorpora evidencia en video para demostrar el funcionamiento completo del sistema.
+
+## 1. Objetivo
+
+Esta wiki tiene como objetivo documentar el desarrollo de una aplicación capaz de procesar imágenes BMP mediante una interfaz gráfica. El sistema debe permitir al usuario cargar hasta 10 imágenes, seleccionar una transformación y aplicar dicho procesamiento al conjunto completo, generando los archivos de salida de forma ordenada y con una nomenclatura consistente.
+
+De manera más específica, se busca:
+
+- Desarrollar una interfaz gráfica que permita cargar imágenes mediante arrastre.
+- Integrar las transformaciones solicitadas en la actividad anterior dentro de un flujo de uso claro para el usuario.
+- Permitir que una sola selección de procesamiento se aplique al conjunto de imágenes cargadas.
+- Generar automáticamente los archivos de salida con el nombre original más un acrónimo alusivo a la transformación realizada.
+- Documentar la relación entre cada elemento gráfico de la interfaz y el proceso interno que ejecuta.
+- Presentar evidencia visual del funcionamiento completo del proyecto mediante un video demostrativo.
+
+---
+
+## 2. Contexto experimental
+
+### 2.1 Descripción general del sistema
+
+El sistema propuesto corresponde a una aplicación de escritorio orientada al procesamiento de imágenes BMP. Su finalidad es ofrecer una capa de interacción gráfica sobre las rutinas de transformación desarrolladas previamente, de modo que el usuario no dependa exclusivamente de la ejecución manual desde código o terminal.
+
+A diferencia de la actividad anterior, donde el énfasis principal estaba en las rutinas de procesamiento, en esta etapa el foco se encuentra en la integración entre dos partes fundamentales:
+
+1. La interfaz gráfica, encargada de la carga, organización y selección de acciones.
+2. El módulo de procesamiento, encargado de ejecutar la transformación elegida sobre cada imagen.
+
+Por ello, esta práctica no solo evalúa que las transformaciones funcionen correctamente, sino también que la interacción entre interfaz y procesamiento esté bien definida, documentada y demostrada.
+
+### 2.2 Base técnica utilizada
+
+Para este ejercicio se retomaron cuatro implementaciones previas desarrolladas en lenguaje C. En ellas se identifican rutinas orientadas al procesamiento de imágenes BMP, así como el uso de OpenMP para dividir el trabajo en secciones paralelas.
+
+De forma general, los códigos compartidos muestran las siguientes características:
+
+- Lectura y escritura directa de archivos BMP.
+- Implementación de transformaciones de imagen a partir de funciones específicas.
+- Uso de `omp_set_num_threads()` para definir la cantidad de hilos.
+- Uso de `omp_get_wtime()` para medir tiempos de ejecución.
+- Ejecución concurrente de tareas mediante `#pragma omp parallel` y `#pragma omp sections`.
+
+Estas implementaciones constituyen la base funcional del proyecto actual, ya que proporcionan las operaciones que posteriormente deben ser invocadas desde la interfaz gráfica.
+
+### 2.3 Requerimientos establecidos por la práctica
+
+De acuerdo con la consigna del profesor, la aplicación debe cumplir con los siguientes requerimientos funcionales:
+
+- Permitir al usuario arrastrar hasta 10 imágenes hacia la interfaz.
+- Permitir la selección del tipo de procesamiento que se aplicará al conjunto de imágenes.
+- Mostrar dentro de la interfaz todos los elementos visuales requeridos en el ejemplo proporcionado.
+- Generar archivos de salida con el nombre original más un acrónimo alusivo a la transformación aplicada.
+- Documentar dentro de la wiki todos los elementos gráficos de la interfaz.
+- Explicar qué acción o proceso detona cada componente visual.
+- Incluir un video demostrativo que compruebe el funcionamiento completo del proyecto.
+
+### 2.4 Convención de nombres para archivos de salida
+
+Cada archivo resultante debe conservar el nombre base de la imagen original y agregar un sufijo que identifique la transformación aplicada. Por ejemplo:
+
+- `FotoA.bmp -> FotoA_vg.bmp`
+- `FotoA.bmp -> FotoA_vc.bmp`
+
+Donde el sufijo representa la operación realizada sobre la imagen. Esta convención permite identificar con claridad el resultado de cada procesamiento sin perder la referencia del archivo de origen.
+
+> [!NOTE]
+> En esta etapa del proyecto, la documentación no debe centrarse únicamente en el algoritmo de transformación, sino también en cómo la interfaz gráfica organiza, activa y comunica dichas operaciones al usuario.
+
+### 2.5 Hardware del equipo
+
+Las pruebas se ejecutaron dentro las siguientes máquinas:
+
+| ID | Persona  | Sistema Operativo | Hilos | RAM utilizable | Perfil de energía | Frecuencia | Núcleos | Procesador |
+|----|----------|-------------------|------:|---------------:|-------------------|------------|--------:|------------|
+| A  | Abigail  | Linux (CachyOS)   | 12    | 30.59 GB       | Performance       | 4.6 GHz    | 6       | AMD Ryzen 5 7535HS     |
+| B  | Rodrigo  | Linux (CachyOS)   | 16    | 14.86 GB       | Performance       | 4.79 GHz   | 8       | AMD Ryzen 7 6800HS     |
+| C  | Álvaro   | Linux (CachyOS)   | 16    | 31.7 GB        | Performance       | 2.3 GHz    | 8       | Intel i7-11800H 11 gen |
+| D  | Humberto | MacOs (Tahoe)    | 12     | 16 GB          | Performance       | 3.7 GHz    | 12       | Intel i5-9300H  11 gen |
+
+Esto ya sugiere una base importante para interpretar resultados:
+
+- La laptop ```B``` y la laptop ```C``` tienen la mayor cantidad de hilos, con ```16``` cada una.
+- La laptop ```C``` y la laptop ```B``` tienen la misma cantidad de hilos y núcleos, pero la ```C``` cuenta con mucha más memoria RAM utilizable.
+- La laptop ```A``` y la laptop ```D``` tienen ```12``` hilos, por lo que la ```D``` no es la de menor cantidad de hilos lógicos frente a ```A```.
+- La laptop ```A```, ```B``` y ```C``` usan ```Linux (CachyOS)```, mientras que la laptop ```D``` usa ```MacOs (Tahoe)```, lo que puede influir en los resultados obtenidos.
+- En términos de memoria disponible, la laptop ```A```, ```C``` se encuentran en valores cercanos a ```32 GB```, mientras que la laptop ```B``` y ```D``` tienen una capacidad considerablemente menor.
+
+> [!NOTE]
+> Diferencias en frecuencia, cantidad de hilos, memoria RAM y sistema operativo influyen directamente en el desempeño observado y en cómo escala el paralelismo.
+
+---
+
+## 10. Conclusiones
+
+### Conclusión general
+El experimento confirma que **[conclusión general principal]**. Para esta carga de trabajo específica, el punto óptimo se ubicó en **[valor/configuración]**.
+
+### Conclusiones específicas
+- **La laptop `[X]`** obtuvo el mejor rendimiento global.
+- **La laptop `[Y]`** fue la segunda mejor opción.
+- **La laptop `[Z]`** mostró el mayor rango de variabilidad.
+- **La laptop `[W]`** fue la más lenta en términos absolutos.
+- El número/configuración óptima para esta carga de trabajo fue **[valor]**.
+- Aumentar **[parámetro]** más allá de **[umbral]** no produjo mejoras relevantes.
+- La mejora al pasar de **[valor inicial]** a **[valor óptimo]** fue **[describir magnitud o comportamiento]**.
