@@ -1,7 +1,7 @@
 > [!IMPORTANT]
 > Este proyecto tiene como propósito desarrollar una aplicación con interfaz gráfica que permita al usuario arrastrar hasta 10 imágenes BMP, seleccionar un tipo de procesamiento para el conjunto y generar automáticamente los archivos de salida con la nomenclatura solicitada. Además de implementar la funcionalidad, la wiki documenta la relación entre los elementos visuales de la interfaz y los procesos internos de transformación de imágenes.
 
-## Abstract
+# Abstract
 
 > Este trabajo documenta el desarrollo de una aplicación para el procesamiento de imágenes BMP a partir de una interfaz gráfica orientada a la interacción directa con el usuario. La aplicación permite cargar múltiples imágenes mediante arrastre, seleccionar una transformación para el conjunto de archivos y ejecutar el procesamiento correspondiente utilizando como base las rutinas desarrolladas previamente en lenguaje C.
 >
@@ -9,7 +9,7 @@
 >
 > Asimismo, esta wiki describe la conexión entre los componentes gráficos y los procesos internos del programa, detallando qué acción detona cada elemento visual dentro de la aplicación. Finalmente, se incorpora evidencia en video para demostrar el funcionamiento completo del sistema.
 
-## 1. Objetivo
+# 1. Objetivo
 
 Esta wiki tiene como objetivo documentar el desarrollo de una aplicación capaz de procesar imágenes BMP mediante una interfaz gráfica. El sistema debe permitir al usuario cargar hasta 10 imágenes, seleccionar una transformación y aplicar dicho procesamiento al conjunto completo, generando los archivos de salida de forma ordenada y con una nomenclatura consistente.
 
@@ -24,9 +24,9 @@ De manera más específica, se busca:
 
 ---
 
-## 2. Contexto experimental
+# 2. Contexto experimental
 
-### 2.1 Descripción general del sistema
+## 2.1 Descripción general del sistema
 
 El sistema propuesto corresponde a una aplicación de escritorio orientada al procesamiento de imágenes BMP. Su finalidad es ofrecer una capa de interacción gráfica sobre las rutinas de transformación desarrolladas previamente, de modo que el usuario no dependa exclusivamente de la ejecución manual desde código o terminal.
 
@@ -37,7 +37,7 @@ A diferencia de la actividad anterior, donde el énfasis principal estaba en las
 
 Por ello, esta práctica no solo evalúa que las transformaciones funcionen correctamente, sino también que la interacción entre interfaz y procesamiento esté bien definida, documentada y demostrada.
 
-### 2.2 Base técnica utilizada
+## 2.2 Base técnica utilizada
 
 Para este ejercicio se retomaron cuatro implementaciones previas desarrolladas en lenguaje C. En ellas se identifican rutinas orientadas al procesamiento de imágenes BMP, así como el uso de OpenMP para dividir el trabajo en secciones paralelas.
 
@@ -47,11 +47,11 @@ De forma general, los códigos compartidos muestran las siguientes característi
 - Implementación de transformaciones de imagen a partir de funciones específicas.
 - Uso de `omp_set_num_threads()` para definir la cantidad de hilos.
 - Uso de `omp_get_wtime()` para medir tiempos de ejecución.
-- Ejecución concurrente de tareas mediante `#pragma omp parallel` y `#pragma omp sections`.
+- Ejecución concurrente de tareas mediante `#pragma omp parallel`, `#pragma omp sections`, `#pragma omp for`.
 
 Estas implementaciones constituyen la base funcional del proyecto actual, ya que proporcionan las operaciones que posteriormente deben ser invocadas desde la interfaz gráfica.
 
-### 2.3 Requerimientos establecidos por la práctica
+## 2.3 Requerimientos establecidos por la práctica
 
 De acuerdo con la consigna del profesor, la aplicación debe cumplir con los siguientes requerimientos funcionales:
 
@@ -63,7 +63,7 @@ De acuerdo con la consigna del profesor, la aplicación debe cumplir con los sig
 - Explicar qué acción o proceso detona cada componente visual.
 - Incluir un video demostrativo que compruebe el funcionamiento completo del proyecto.
 
-### 2.4 Convención de nombres para archivos de salida
+## 2.4 Convención de nombres para archivos de salida
 
 Cada archivo resultante debe conservar el nombre base de la imagen original y agregar un sufijo que identifique la transformación aplicada. Por ejemplo:
 
@@ -98,13 +98,26 @@ Esto ya sugiere una base importante para interpretar resultados:
 > Diferencias en frecuencia, cantidad de hilos, memoria RAM y sistema operativo influyen directamente en el desempeño observado y en cómo escala el paralelismo.
 
 ---
+# 3. Desarrollo del Entregable
 
-## 10. Conclusiones
+## 3.1 Elaboración de la UI
 
-### Conclusión general
+Para el desarrollo de la UI se utilizó el Software para creación de interfaces de usuarios con el nombre de Qt Designer, siendo esta decisión tomada debido a que los elementos generados con dicha herramienta son compatibles a través de los sistemas operativos principales (MacOS, Windows y Linux), lo cual en una granja de computadoras facilita el añadir más dispositivos.
+
+Cabe mencionar que, debido a la naturaleza del entregable, se tuvieron que realizar múltiples ventanas y menús para poder cumplir con los requerimientos solicitados.
+
+### 3.1.1 Ventana Principal
+
+## 3.2 Elaboración de funciones de transformación
+
+Para este ejercicio se retomaron cuatro implementaciones previas desarrolladas en lenguaje C. En ellas se identifican rutinas orientadas al procesamiento de imágenes BMP, así como el uso de OpenMP para dividir el trabajo en secciones paralelas.
+
+# 10. Conclusiones
+
+## Conclusión general
 El experimento confirma que **[conclusión general principal]**. Para esta carga de trabajo específica, el punto óptimo se ubicó en **[valor/configuración]**.
 
-### Conclusiones específicas
+## Conclusiones específicas
 - **La laptop `[X]`** obtuvo el mejor rendimiento global.
 - **La laptop `[Y]`** fue la segunda mejor opción.
 - **La laptop `[Z]`** mostró el mayor rango de variabilidad.
