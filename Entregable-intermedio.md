@@ -117,8 +117,14 @@ Siendo esta la principal ventana para el usuario, contando con las secciones de 
 * Modificar la cantidad de Threads para llevar las operaciones de transformación.
 * Acceder a la sección "Acerca de" para leer más respecto al proyecto, tal como el equipo de desarrollo, una descripción de este, la clase para la cuál se está desarrollando, el grupo, código de la materia y la versión.
 
-<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/8c266d1e-afc5-466c-8746-5a3fc1430786" />
-<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/ca4b9def-6e1a-4443-8969-9d93ceaeede2" />
+### 3.1.2 Seleccionador de imágenes
+Una interfaz a la cual se accede desde el botón "Seleccionar imágenes..." de la *Ventana Principal*, contando con una barra deslizadora para trasladarse en la lista de todas las imágenes que han sigo cargadas, y permitiendo indicar con una casilla de verificación cuáles imágenes se deben transformar y cuáles no, en caso de que no se deseen aplicar las transformaciones en todas las imágenes que se han cargado.
+<img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/97c1fcbe-99fd-44a4-bca9-552c111eb13f" />
+
+
+### 3.1.2 Seleccionador de colores
+Contando con una breve descripción respecto al funcionamiento de la misma, mencionado que se brinda al usuario la opción de seleccionar cuáles canales de color puede usar, tal como Rojo, Verde y Azul (en conjunto con cualquier mezcla de estos 3), al igual que puede aplicar una escala de grises.
+<img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/ea7220fc-15ab-403d-bee3-efc548c871ac" />
 
 
 ## 3.2 Elaboración de funciones de transformación
