@@ -127,4 +127,4 @@ El experimento confirma que **[conclusión general principal]**. Para esta carga
 - La mejora al pasar de **[valor inicial]** a **[valor óptimo]** fue **[describir magnitud o comportamiento]**.
 
 # Vídeo de la Aplicación en Funcionamiento
-[Entregable Intermedio.webm](https://github.com/user-attachments/assets/c374e4d0-09a3-4bc6-957a-571872e71b4a)
+[Entregable Intermedio.webm](https://github.com/user-attachments/assets/8424429d-18d3-4a1d-9a19-874ea609037b)
