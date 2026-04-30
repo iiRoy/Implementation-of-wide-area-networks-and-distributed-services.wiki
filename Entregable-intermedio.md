@@ -131,7 +131,13 @@ Contando con una breve descripción respecto al funcionamiento de la misma, menc
 
 ## 3.2 Elaboración de funciones de transformación
 
-Para este ejercicio se retomaron cuatro implementaciones previas desarrolladas en lenguaje C. En ellas se identifican rutinas orientadas al procesamiento de imágenes BMP, así como el uso de OpenMP para dividir el trabajo en secciones paralelas.
+Para este ejercicio se retomaron cuatro implementaciones previas desarrolladas en lenguaje C. En ellas se identifican rutinas orientadas al procesamiento de imágenes BMP, así como el uso de OpenMP para dividir tanto la ejecución de funciones de manera paralela como en el nivel de datos.
+
+Las funciones que se pueden usar para las transformaciones de las imágenes son las siguientes:
+* Giro espero: Donde se invierte el eje horizontal de la imagen, dando como resultado que los elementos en la imagen que estuvieran en la derecha se pasan al lado izquierdo de la misma y viceversa.
+* Giro vertical: En esta instancia se invierte el eje vertical, obteniendo un resultado donde la imagen se ha puesto "de cabeza".
+* Giro vertical espejo: Siendo una mezcla de ambas funciones anteriores en cuanto el resultado refiere, siendo así que la imagen se voltea en ambos ejes, transformando lo que anteriormente era el lado derecho en el lado izquierdo y la parte superior se vuelve la inferior. En términos más simples se podría decir que la imagen se voltea totalmente en una de sus esquinas.
+* Desenfocado: Volviendo la imagen más borrosa en base al Kernel asignado por el usuario, procurando que este sea múltiplos de 17.
 
 # 10. Conclusiones
 
