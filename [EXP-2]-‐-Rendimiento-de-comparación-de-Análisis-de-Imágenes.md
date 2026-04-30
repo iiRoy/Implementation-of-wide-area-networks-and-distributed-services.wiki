@@ -506,6 +506,3 @@ El experimento confirma que el paralelismo tiene rendimientos decrecientes: exis
 - El número óptimo de hilos para esta carga de trabajo fue 12 en todos los dispositivos, independientemente de su arquitectura o sistema operativo.
 - Aumentar a 18 hilos no produjo mejoras en ningún caso y en varios dispositivos empeoró el rendimiento, confirmando que el overhead de gestión supera el beneficio del paralelismo adicional.
 - La mejora al pasar de 6 a 12 hilos fue real y consistente en todos los dispositivos, con ganancias que van desde un 5% en la laptop B hasta más de un 20% en la laptop C.
-
-# Vídeo de la Aplicación en Funcionamiento
-[Entregable Intermedio.webm](https://github.com/user-attachments/assets/c374e4d0-09a3-4bc6-957a-571872e71b4a)
