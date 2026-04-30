@@ -125,3 +125,6 @@ El experimento confirma que **[conclusión general principal]**. Para esta carga
 - El número/configuración óptima para esta carga de trabajo fue **[valor]**.
 - Aumentar **[parámetro]** más allá de **[umbral]** no produjo mejoras relevantes.
 - La mejora al pasar de **[valor inicial]** a **[valor óptimo]** fue **[describir magnitud o comportamiento]**.
+
+# Vídeo de la Aplicación en Funcionamiento
+[Entregable Intermedio.webm](https://github.com/user-attachments/assets/c374e4d0-09a3-4bc6-957a-571872e71b4a)
