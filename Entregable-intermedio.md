@@ -116,7 +116,7 @@ Siendo esta la principal ventana para el usuario, contando con las secciones de 
 * Definir la carpeta donde se guardarán las imágenes que resulten.
 * Modificar la cantidad de Threads para llevar las operaciones de transformación.
 
-<img width="608" height="342" alt="image" src="https://github.com/user-attachments/assets/755fd0d3-bbb7-4b58-a8a0-662e7e5ed2d4" />
+<img width="832" height="468" alt="image" src="https://github.com/user-attachments/assets/755fd0d3-bbb7-4b58-a8a0-662e7e5ed2d4" />
 
 ## 3.2 Elaboración de funciones de transformación
 
