@@ -100,13 +100,23 @@ Esto ya sugiere una base importante para interpretar resultados:
 ---
 # 3. Desarrollo del Entregable
 
-## 3.1 Elaboración de la UI
+## 3.1 Elaboración de la GUI
 
 Para el desarrollo de la UI se utilizó el Software para creación de interfaces de usuarios con el nombre de Qt Designer, siendo esta decisión tomada debido a que los elementos generados con dicha herramienta son compatibles a través de los sistemas operativos principales (MacOS, Windows y Linux), lo cual en una granja de computadoras facilita el añadir más dispositivos.
 
 Cabe mencionar que, debido a la naturaleza del entregable, se tuvieron que realizar múltiples ventanas y menús para poder cumplir con los requerimientos solicitados.
 
 ### 3.1.1 Ventana Principal
+Siendo esta la principal ventana para el usuario, contando con las secciones de "Transformador" donde se realizan operaciones varias tales como:
+* Cargar las imágenes a transformar.
+* Eliminar imágenes que se hayan cargado anteriormente.
+* Definir las reglas de las transformaciones a aplicar en las imágenes, siendo estas invertir las imágenes en su eje horizontal, vertical o en ambas, al igual que aplicar desenfoques de diferentes grados a modificar el Kerner. Todas las operaciones anteriormente mencionadas se pueden aplicar en escala de grises, o en colores primarios.
+* Seleccionar a cuáles imágenes de las que se han subido se van a aplicar los cambios.
+* Ver el tiempo de ejecución del código.
+* Definir la carpeta donde se guardarán las imágenes que resulten.
+* Modificar la cantidad de Threads para llevar las operaciones de transformación.
+
+<img width="1199" height="926" alt="image" src="https://github.com/user-attachments/assets/8af4d2ae-215e-4535-8fd1-2e744fc65d21" />
 
 ## 3.2 Elaboración de funciones de transformación
 
