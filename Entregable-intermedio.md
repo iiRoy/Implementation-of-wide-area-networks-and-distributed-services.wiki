@@ -117,8 +117,8 @@ Siendo esta la principal ventana para el usuario, contando con las secciones de 
 * Modificar la cantidad de Threads para llevar las operaciones de transformación.
 * Acceder a la sección "Acerca de" para leer más respecto al proyecto, tal como el equipo de desarrollo, una descripción de este, la clase para la cuál se está desarrollando, el grupo, código de la materia y la versión.
 
-<img width="1199" height="926" alt="image" src="https://github.com/user-attachments/assets/8c266d1e-afc5-466c-8746-5a3fc1430786" />
-<img width="1197" height="928" alt="image" src="https://github.com/user-attachments/assets/ca4b9def-6e1a-4443-8969-9d93ceaeede2" />
+<img width="1199" height="600" alt="image" src="https://github.com/user-attachments/assets/8c266d1e-afc5-466c-8746-5a3fc1430786" />
+<img width="1197" height="600" alt="image" src="https://github.com/user-attachments/assets/ca4b9def-6e1a-4443-8969-9d93ceaeede2" />
 
 
 ## 3.2 Elaboración de funciones de transformación
