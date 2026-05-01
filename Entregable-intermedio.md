@@ -118,7 +118,7 @@ Siendo esta la principal ventana para el usuario, contando con las secciones de 
 * Acceder a la sección "Acerca de" para leer más respecto al proyecto, tal como el equipo de desarrollo, una descripción de este, la clase para la cuál se está desarrollando, el grupo, código de la materia y la versión.
 
 ### 3.1.2 Seleccionador de imágenes
-Una interfaz a la cual se accede desde el botón "Seleccionar imágenes..." de la *Ventana Principal*, contando con una barra deslizadora para trasladarse en la lista de todas las imágenes que han sigo cargadas, y permitiendo indicar con una casilla de verificación cuáles imágenes se deben transformar y cuáles no, en caso de que no se deseen aplicar las transformaciones en todas las imágenes que se han cargado.
+Una interfaz a la cual se accede desde el botón "Seleccionar imágenes..." de la **Ventana Principal**, contando con una barra deslizadora para trasladarse en la lista de todas las imágenes que han sigo cargadas, y permitiendo indicar con una casilla de verificación cuáles imágenes se deben transformar y cuáles no, en caso de que no se deseen aplicar las transformaciones en todas las imágenes que se han cargado.
 <p alight="center">
 <img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/97c1fcbe-99fd-44a4-bca9-552c111eb13f" />
 </p>
