@@ -124,7 +124,7 @@ Una interfaz a la cual se accede desde el botón "Seleccionar imágenes..." de l
 </p>
 
 ### 3.1.2 Seleccionador de colores
-Contando con una breve descripción respecto al funcionamiento de la misma, mencionado que se brinda al usuario la opción de seleccionar cuáles canales de color puede usar, tal como Rojo, Verde y Azul (en conjunto con cualquier mezcla de estos 3), al igual que puede aplicar una escala de grises.
+Se debe hacer clic en el botón "Seleccionar color", mostrando una breve descripción respecto al funcionamiento de la misma, mencionado que se brinda al usuario la opción de seleccionar cuáles canales de color puede usar, tal como Rojo, Verde y Azul (en conjunto con cualquier mezcla de estos 3), al igual que puede aplicar una escala de grises.
 <p alight="center">
 <img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/ea7220fc-15ab-403d-bee3-efc548c871ac" />
 </p>
