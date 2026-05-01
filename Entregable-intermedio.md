@@ -139,19 +139,77 @@ Las funciones que se pueden usar para las transformaciones de las imágenes son 
 * Giro vertical espejo: Siendo una mezcla de ambas funciones anteriores en cuanto el resultado refiere, siendo así que la imagen se voltea en ambos ejes, transformando lo que anteriormente era el lado derecho en el lado izquierdo y la parte superior se vuelve la inferior. En términos más simples se podría decir que la imagen se voltea totalmente en una de sus esquinas.
 * Desenfocado: Volviendo la imagen más borrosa en base al Kernel asignado por el usuario, procurando que este sea múltiplos de 17.
 
-# 10. Conclusiones
+# 4. Arquitectura general del sistema
+La aplicación se divide en tres módulos principales:
 
+## 4.1 Interfaz gráfica (GUI)
+
+Responsable de la interacción con el usuario:
+
+- Botones
+- Ventanas
+- Selectores
+- Inputs
+- Mensajes emergentes
+
+## 4.2 Módulo de procesamiento
+
+Encargado de ejecutar transformaciones sobre imágenes:
+
+- Giro horizontal
+- Giro vertical
+- Giro doble
+- Desenfoque
+- Conversión de color
+
+## 4.3 Módulo de archivos
+
+Administra:
+
+- Lectura BMP
+- Escritura BMP
+- Renombrado automático
+- Carpeta destino
+
+# 5. Relación entre interfaz gráfica y procesos internos
+
+| Elemento gráfico | Acción del usuario | Proceso interno ejecutado |
+|-----------------|-------------------|---------------------------|
+| Botón "Cargar imágenes" | Seleccionar archivos | Lectura y validación BMP |
+| Drag & Drop | Arrastrar imágenes | Registro automático en lista |
+| Checkbox imagen | Activar/desactivar imagen | Marcar imagen para procesamiento |
+| Dropdown de reglas | Elegir efecto | Configuración de función a ejecutar |
+| Input Threads | Definir número de hilos | omp_set_num_threads() |
+| Selector carpeta | Elegir destino | Guardar ruta de salida |
+| Botón Procesar | Ejecutar transformación | Procesamiento paralelo |
+| Tiempo de ejecución| Mostrar duración | omp_get_wtime() |
+| Botón Acerca de | Ver información | Mostrar ventana secundaria |
+
+# 6. Flujo de operación del usuario
+
+1. Abrir aplicación/Correr ./build_ui.sh.
+2. Cargar imágenes BMP.
+3. Seleccionar imágenes objetivo.
+4. Agregar reglas de transformación para las imágenes.
+4.1 Configurar colores / kernel / threads.
+5. Seleccionar carpeta destino.
+6. Ejecutar procesamiento.
+7. Visualizar tiempo de ejecución.
+8. Consultar archivos generados.
+
+# 7. Conclusiones
 ## Conclusión general
-El experimento confirma que **[conclusión general principal]**. Para esta carga de trabajo específica, el punto óptimo se ubicó en **[valor/configuración]**.
+
+Se desarrolló exitosamente una aplicación funcional y multiplataforma capaz de procesar imágenes BMP mediante una interfaz gráfica intuitiva.
+
+La integración entre GUI y rutinas desarrolladas en lenguaje C permitió reutilizar lógica previa y encapsularla en una experiencia amigable para el usuario.
 
 ## Conclusiones específicas
-- **La laptop `[X]`** obtuvo el mejor rendimiento global.
-- **La laptop `[Y]`** fue la segunda mejor opción.
-- **La laptop `[Z]`** mostró el mayor rango de variabilidad.
-- **La laptop `[W]`** fue la más lenta en términos absolutos.
-- El número/configuración óptima para esta carga de trabajo fue **[valor]**.
-- Aumentar **[parámetro]** más allá de **[umbral]** no produjo mejoras relevantes.
-- La mejora al pasar de **[valor inicial]** a **[valor óptimo]** fue **[describir magnitud o comportamiento]**.
 
-# Vídeo de la Aplicación en Funcionamiento
+- La interfaz simplifica procesos técnicos complejos.
+- OpenMP permitió acelerar transformaciones múltiples.
+- Qt Designer facilitó diseño multiplataforma.
+- La separación entre GUI y lógica interna mejora mantenimiento futuro.
+
+# 8. Vídeo de la Aplicación en Funcionamiento
 [Entregable Intermedio.webm](https://github.com/user-attachments/assets/8424429d-18d3-4a1d-9a19-874ea609037b)
