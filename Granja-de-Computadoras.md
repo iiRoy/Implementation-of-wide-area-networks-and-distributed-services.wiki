@@ -187,6 +187,15 @@ Administra:
 
 # 6. Flujo de operación del usuario
 
+## 6.1 Instrucciones Realizadas en build_ui.sh
+1. Transforma el archvio PixFarm.ui en un .py para crear los elementos de la ventana principal, como los botones y las opciones, de tal manera que puedan llamarse para aplicaar funciones de nuesro archivo para_image.c
+2. Convierte el archvio dialog_colores.ui en un .py, encargándose de la ventana de "Selección de Colores" para generar una ventana la cuál contiene la escala de colores a emplear.
+3. El archivo dialog_seleccion_imagenes.ui igualmente se compila en un .py para generar al ventana de "Selección de Imágenes", donde el usuario puede escoger que archivos desea subir.
+4. Compila el archivo para_image.c el cuál realiza las transformaciones, y agrega optimizaciones para el Hardware del dispositivo actual y acticva OpenMP para paralelizar tareas.
+5. Indica en la terminal que haya convertido las imágenes correctamente.
+6. Ejecuta el archivo main.py para llamar el archivo main_window.py para posteriormente establecer la conexión con el archivo ejecutable de para_image.c para ejecutar sus funciones por medio de los botones y otros componentes en las ventanas.
+
+## 6.2 Pasos Realizados por el Usuario 
 1. Abrir aplicación/Correr ./build_ui.sh.
 2. Cargar imágenes BMP.
 3. Seleccionar imágenes objetivo.
