@@ -1,4 +1,4 @@
-# Bienvenido al repositorio del Equipo Niris 👋
+# Bienvenido al repositorio del Equipo Cachys 👋
 
 Este repositorio corresponde a la materia **Implementación de Redes de Área Amplia y Servicios Distribuidos** del grupo **502**, y contiene los ejercicios y el proyecto desarrollados a lo largo del curso.
 
