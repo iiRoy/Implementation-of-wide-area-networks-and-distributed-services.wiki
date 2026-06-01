@@ -460,9 +460,15 @@ Para la prueba realizada:
 
 ## 7.2 Resultado
 
-`Píxeles totales procesados = [TODO pixeles] × 10^N píxeles`
-`Throughput del sistema     = [TODO formula] × 10^N píxeles/segundo`
+Para la prueba realizada con 120 imágenes y 4 transformaciones por imagen (480 jobs totales):
 
+| Métrica | Valor |
+|---|---|
+| Total de jobs ejecutados | 480 |
+| Píxeles por imagen (promedio) | 1.11 × 10⁷ píxeles |
+| Píxeles totales procesados | 5.35 × 10⁹ píxeles |
+| Tiempo total de ejecución | 128.7242 s |
+| **Throughput del sistema** | **4.16 × 10⁷ píxeles/segundo** |
 # 8 Comparativa de costo: granja propia vs AWS
 ## 8.1 Metodología
 TODO hacer esta comparación
