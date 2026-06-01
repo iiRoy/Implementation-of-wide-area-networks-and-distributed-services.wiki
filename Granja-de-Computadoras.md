@@ -1,5 +1,6 @@
 > [!IMPORTANT]
-> Este proyecto tiene como propósito desarrollar una aplicación con interfaz gráfica que permita al usuario arrastrar hasta 10 imágenes BMP, seleccionar un tipo de procesamiento para el conjunto y generar automáticamente los archivos de salida con la nomenclatura solicitada. Además de implementar la funcionalidad, la wiki documenta la relación entre los elementos visuales de la interfaz y los procesos internos de transformación de imágenes.
+> Este proyecto tiene como propósito desarrollar una aplicación con interfaz gráfica que permita al usuario cargar hasta 600 imágenes BMP, seleccionar las transformciones a aplicar y distribuir el procesamiento entre múltiples equipos en red mediante MPI. Los archivos de salida se generan automáticamente con una nomenclatura que identifica la transformación aplicada. En esta wiki se documenta la relación entre los elementos visuales de la interfaz y los procesos internos del sistema distribuido. Así como una comparativa entre el sistema construido y un ecosistema equivalente para AWS.
+
 
 # Abstract
 
