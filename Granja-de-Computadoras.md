@@ -128,74 +128,226 @@ Esto ya sugiere una base importante para interpretar resultados:
 
 ## 3.1 Elaboración de la GUI
 
-Para el desarrollo de la UI se utilizó el Software para creación de interfaces de usuarios con el nombre de Qt Designer, siendo esta decisión tomada debido a que los elementos generados con dicha herramienta son compatibles a través de los sistemas operativos principales (MacOS, Windows y Linux), lo cual en una granja de computadoras facilita el añadir más dispositivos.
-
-Cabe mencionar que, debido a la naturaleza del entregable, se tuvieron que realizar múltiples ventanas y menús para poder cumplir con los requerimientos solicitados.
+Para el desarrollo de la interfaz gráfica se utilizó Qt Designer, herramienta seleccionada por su compatibilidad multiplataforma (macOS, Windows y Linux), lo cual facilita incorporar nuevos dispositivos a la granja sin problemas de portabilidad. La interfaz se compone de una ventana principal y tres diálogos auxiliares.
 
 ### 3.1.1 Ventana Principal
-Siendo esta la principal ventana para el usuario, contando con las secciones de "Transformador" donde se realizan operaciones varias tales como:
-* Cargar las imágenes a transformar.
-* Eliminar imágenes que se hayan cargado anteriormente.
-* Definir las reglas de las transformaciones a aplicar en las imágenes, siendo estas invertir las imágenes en su eje horizontal, vertical o en ambas, al igual que aplicar desenfoques de diferentes grados a modificar el Kerner. Todas las operaciones anteriormente mencionadas se pueden aplicar en escala de grises, o en colores primarios.
-* Seleccionar a cuáles imágenes de las que se han subido se van a aplicar los cambios.
-* Ver el tiempo de ejecución del código.
-* Definir la carpeta donde se guardarán las imágenes que resulten.
-* Modificar la cantidad de Threads para llevar las operaciones de transformación.
-* Acceder a la sección "Acerca de" para leer más respecto al proyecto, tal como el equipo de desarrollo, una descripción de este, la clase para la cuál se está desarrollando, el grupo, código de la materia y la versión.
+Es el punto de entrada del usuario. Desde aquí se controla todo el flujo de trabajo: carga de imágenes, configuración de reglas de transformación, selección de carpeta de destino y lanzamiento del procesamiento distribuido. Sus funciones principales son:
+
+* Cargar hasta 600 imágenes BMP mediante botón o arrastre directo a la lista.
+* Eliminar imágenes individuales o limpiar la lista completa.
+* Configurar reglas de transformación: tipo de efecto (inversión o desenfoque), dirección o kernel, y canales de color activos.
+* Seleccionar qué imágenes de la lista serán procesadas.
+* Definir la carpeta donde se guardarán los archivos de salida.
+* Configurar el número de hilos OpenMP por nodo.
+* Ejecutar el procesamiento distribuido vía MPI y monitorear el progreso en tiempo real.
+* Ver el tiempo total de ejecución al finalizar.
+* Acceder al submenú "Acerca de" con información del proyecto y nombres del equipo
+
+TODO (captura de ventana principal)
 
 ### 3.1.2 Seleccionador de imágenes
-Una interfaz a la cual se accede desde el botón "Seleccionar imágenes..." de la **Ventana Principal**, contando con una barra deslizadora para trasladarse en la lista de todas las imágenes que han sigo cargadas, y permitiendo indicar con una casilla de verificación cuáles imágenes se deben transformar y cuáles no, en caso de que no se deseen aplicar las transformaciones en todas las imágenes que se han cargado.
+Accesible desde el botón "Seleccionar imágenes..." de la ventana principal. Muestra la lista completa de imágenes cargadas con una casilla de verificación por cada una, permitiendo indicar cuáles deben incluirse en el procesamiento. Incluye barra deslizadora para navegar listas largas.
+
+TODO (captura de pantalla del dialogo de seleccion de imagenes)
+
 <p alight="center">
 <img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/97c1fcbe-99fd-44a4-bca9-552c111eb13f" />
 </p>
 
 ### 3.1.2 Seleccionador de colores
-Se debe hacer clic en el botón "Seleccionar color", mostrando una breve descripción respecto al funcionamiento de la misma, mencionado que se brinda al usuario la opción de seleccionar cuáles canales de color puede usar, tal como Rojo, Verde y Azul (en conjunto con cualquier mezcla de estos 3), al igual que puede aplicar una escala de grises.
+Accesible desde el botón "Seleccionar color". Permite activar o desactivar individualmente los canales Rojo, Verde y Azul, así como aplicar conversión a escala de grises. Al activar grises, los demás checkboxes cambian visualmente a gris para indicar el modo. El diálogo valida que al menos un canal RGB esté activo antes de confirmar.
+
+TODO (captura del dialogo de selección de colores)
+
 <p alight="center">
 <img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/ea7220fc-15ab-403d-bee3-efc548c871ac" />
 </p>
 
-## 3.2 Elaboración de funciones de transformación
+### 3.1.2 Diálogo de progreso
 
-Para este ejercicio se retomaron cuatro implementaciones previas desarrolladas en lenguaje C. En ellas se identifican rutinas orientadas al procesamiento de imágenes BMP, así como el uso de OpenMP para dividir tanto la ejecución de funciones de manera paralela como en el nivel de datos.
+Aparece automáticamente al lanzar el procesamiento y muestra en tiempo real el estado de la ejecución distribuida. Es modal pero no bloqueante: utiliza show() en lugar de exec() para que el event loop de Qt siga procesando las señales del proceso MPI. Sus elementos son:
+* Barra de progreso: avanza conforme llegan líneas FIN del stdout de mpiexec.
+* Porcentaje completado: texto numérico sincronizado con la barra.
+* Contador de transformaciones: "Procesadas X de Y transformaciones".
+* Tiempo transcurrido y tiempo estimado restante (ETA): calculado como promedio por job una vez completados al menos 5 trabajos; antes muestra "calculando...".
+* Último evento: última línea significativa recibida del proceso MPI, por ejemplo: [rank 1][host pca] FIN output=D1_RGB_INV_HOR effect=inv value=2 tiempo=0.124731 s
+* Botón "Cancelar": envía SIGKILL al proceso mpiexec, lo que termina inmediatamente todos los workers en los nodos remotos.
 
-Las funciones que se pueden usar para las transformaciones de las imágenes son las siguientes:
-* Giro espero: Donde se invierte el eje horizontal de la imagen, dando como resultado que los elementos en la imagen que estuvieran en la derecha se pasan al lado izquierdo de la misma y viceversa.
-* Giro vertical: En esta instancia se invierte el eje vertical, obteniendo un resultado donde la imagen se ha puesto "de cabeza".
-* Giro vertical espejo: Siendo una mezcla de ambas funciones anteriores en cuanto el resultado refiere, siendo así que la imagen se voltea en ambos ejes, transformando lo que anteriormente era el lado derecho en el lado izquierdo y la parte superior se vuelve la inferior. En términos más simples se podría decir que la imagen se voltea totalmente en una de sus esquinas.
-* Desenfocado: Volviendo la imagen más borrosa en base al Kernel asignado por el usuario, procurando que este sea múltiplos de 17.
+TODO (captura del dialogo de progreso durante la ejecución)
+
+## 3.2 Rutinas de transformación de imagen: para_image.c e imgTrans.h
+
+Este módulo constituye la base de transformación de imágenes del proyecto. Fue desarrollado en el entregable intermedio y se conserva íntegramente en el entregable final, donde es consumido por para_image_mpi.c a través del header imgTrans.h.
+
+Las funciones de transformación disponibles son:
+* Espejo horizontal (INV_HOR): Invierte el eje horizontal de la imagen, trasladando los elementos del lado derecho al izquierdo y viceversa.
+* Espejo vertical (INV_VER): Invierte el eje vertical, obteniendo una imagen volteada de cabeza.
+* Espejo doble (INV_VH): Combina ambas inversiones, volteando la imagen simultáneamente en los dos ejes.
+* Desenfoque (DES): Aplica un efecto de borrosidad sobre la imagen en base al tamaño de kernel configurado por el usuario.
+
+Todas las funciones soportan selección de canales de color (R, G, B) y conversión a escala de grises, y utilizan #pragma omp parallel for schedule(static) internamente para paralelizar el procesamiento a nivel de píxel dentro de cada nodo.
+
+## 3.3 Motor de procesamiento distribuido: para_image_mpi.c
+
+Este módulo es el núcleo del sistema distribuido. Implementa el patrón master-worker sobre MPI, donde un proceso coordinador distribuye dinámicamente los trabajos entre los nodos de la red y cada worker los ejecuta en paralelo usando OpenMP.
+
+### 3.3.1 Proceso master (rank 0)
+
+La responsabilidad es coordinar la distribución de trabajo, aunque dado que tiene más núcleos disponibles los procesos restntes corren como workers y sí ejecutan transformaciones:
+
+1. Lee y parsea el archivo jobs.tsv en memoria como un arreglo de strings.
+2. Envía un job inicial a cada worker disponible (ranks 1..N-1).
+3. Entra en un bucle bloqueante esperando respuestas de cualquier worker (MPI_ANY_SOURCE).
+4. Cuando un worker responde con TAG_DONE, le envía el siguiente job pendiente; si no quedan jobs, le envía TAG_STOP.
+5. Cuando todos los workers han recibido TAG_STOP, imprime el resumen final y termina:
+
+`[MPI master] Procesados=N Errores=E Tiempo_total=X.XXXXXX s`
+
+Este esquema implementa balance dinámico de carga: un nodo rápido recibe más trabajos que uno lento, evitando que el tiempo total lo dicte la máquina más lenta de la red.
+
+### 3.3.2 Procesos worker (rank 1..N)
+
+Cada worker ejecuta el siguiente ciclo hasta recibir la señal de parada:
+
+1. Espera un mensaje del master (TAG_JOB o TAG_STOP).
+2. Si recibe TAG_STOP: imprime [rank X][host Y] STOP y termina.
+3. Si recibe TAG_JOB: recibe la longitud del job y luego el string TSV completo, lo parsea con parse_job_line(), ejecuta la transformación llamando directamente a imgTrans.h, y devuelve el código de resultado al master con TAG_DONE.
+
+La salida en stdout por cada job completado tiene el siguiente formato:
+
+`[rank X][host Y] INICIO input=RUTA output=NOMBRE effect=EFECTO value=N
+[rank X][host Y] FIN output=NOMBRE effect=EFECTO value=N tiempo=X.XXXXXX s`
+
+### 3.3.3 Uso combinado de MPI y OpenMP
+
+El sistema aprovecha dos niveles de paralelismo de forma simultánea:
+* Entre máquinas (MPI): el master distribuye jobs a los workers en distintos nodos de la red.
+* Dentro de cada máquina (OpenMP): cada worker llama a omp_set_num_threads() con el valor de --threads recibido por argumento, y las funciones de imgTrans.h paralelizan el procesamiento píxel a píxel.
+
+### 3.3.4 Uso combinado de MPI y OpenMP
+
+1. El master agota la lista de jobs.
+2. A cada worker que responde, el master envía TAG_STOP.
+3. El worker imprime [rank N][host X] STOP y sale de su bucle.
+4. Todos los procesos llegan a MPI_Finalize().
+5. mpiexec termina con código 0.
+
+## 3.4 Configuración distribuida
+
+### 3.4.1 Archivo jobs.tsv
+
+El archivo jobs.tsv es generado en tiempo de ejecución por MainWindow.build_jobs_file() antes de lanzar mpiexec. Contiene una línea por transformación a realizar, con nueve columnas separadas por tabulador y sin cabecera. Las líneas que comienzan con # se ignoran.
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `input` | ruta | Ruta absoluta del BMP de entrada |
+| `output_dir` | ruta | Carpeta de destino del archivo procesado |
+| `output_name` | string | Nombre de salida sin extensión ni ruta |
+| `effect` | string | `inv` para inversión, `des` para desenfoque |
+| `value` | entero | Para `inv`: 2=espejo horiz., 3=doble, 4=vertical. Para `des`: tamaño del kernel |
+| `r` | 0/1 | Canal rojo activo |
+| `g` | 0/1 | Canal verde activo |
+| `b` | 0/1 | Canal azul activo |
+| `gray` | 0/1 | Convertir a escala de grises |
+
+Ejemplo de una línea real generada por la GUI:
+
+`/home/mpiu/PixFarm/Resultados/D1.bmp	/home/mpiu/PixFarm/Resultados	D1_RGB_INV_HOR	inv	2	1	1	1	0`
+
+### 3.4.2 Archivo machinefile
+
+El machinefile define los nodos que participan en la ejecución distribuida. No forma parte del repositorio es un archivo de configuración del entorno físico que debe existir en ~/machinefile en la máquina que lanza la GUI.
+
+Formato:
+`pcb 1
+pca 1
+pcc 1`
+
+Donde pca, pcb y pcc son los hostnames de los nodos, resolvibles en la red 192.168.133.0/24. El valor de slots indica cuántos procesos MPI puede alojar cada nodo. La GUI lee este archivo con count_slots_from_machinefile() para determinar el valor de -n al construir el comando mpiexec.
+
+El comando completo que lanza la GUI es:
+`mpiexec \
+  --bind-to none \
+  --mca btl_tcp_if_include 192.168.133.0/24 \
+  --mca oob_tcp_if_include 192.168.133.0/24 \
+  --tag-output \
+  -n 3 \
+  --hostfile /home/mpiu/machinefile \
+  /ruta/al/proyecto/func/para_image_mpi \
+  --jobs /ruta/al/proyecto/jobs.tsv \
+  --threads 47`
+
+Las opciones --mca btl_tcp_if_include y --mca oob_tcp_if_include fuerzan que todo el tráfico MPI use exclusivamente la interfaz de red interna, evitando que Open MPI intente comunicarse por otras interfaces como loopback o WiFi.
+
+### 3.5 check_file.sh
+
+Script de diagnóstico independiente que verifica que la granja esté operativa antes de lanzar el procesamiento. Debe ejecutarse después de compilar y distribuir el binario a los nodos, y antes de correr la aplicación por primera vez.
+
+Realiza dos verificaciones:
+1. Verificación del binario en cada nodo: Accede por SSH a cada nodo (pca, pcb, pcc) y comprueba que el binario para_image_mpi existe y tiene todas sus dependencias dinámicas resueltas. La salida esperada en caso de éxito es:
+
+`=== pca ===
+/mirror/PixFarm/func/para_image_mpi: ELF 64-bit LSB executable, x86-64, ...
+OK
+=== pcb ===
+...
+OK
+=== pcc ===
+...
+OK`
+
+Si alguna librería dinámica falta (por ejemplo libmpi.so), aparece el nombre de la dependencia no resuelta en lugar de OK.
+
+2. Prueba de conectividad MPI: Lanza mpiexec con hostname como programa en los tres nodos. Si la red y las claves SSH están correctamente configuradas, imprime:
+`[0,0]<stdout>:pca
+[0,1]<stdout>:pcb
+[0,2]<stdout>:pcc`
 
 # 4. Arquitectura general del sistema
-La aplicación se divide en tres módulos principales:
+El sistema se organiza en tres capas que interactúan de forma secuencial durante la ejecución:
+`GUI (Python/Qt)
+     │
+     ├─── genera ──────► jobs.tsv
+     │
+     └─── lanza ───────► mpiexec
+                              │
+                    ┌─────────┴──────────┐
+                    ▼                    ▼
+             Master (rank 0)      Workers (rank 1..N)
+               pcb — coordina      pcb / pca / pcc
+                    │               OpenMP por nodo
+                    └── distribuye jobs dinámicamente
+                              │
+                              ▼
+                    Archivos BMP de salida`
 
 ## 4.1 Interfaz gráfica (GUI)
 
-Responsable de la interacción con el usuario:
+Responsable de toda la interacción con el usuario y de preparar el trabajo para el sistema distribuido:
 
-- Botones
-- Ventanas
-- Selectores
-- Inputs
-- Mensajes emergentes
+* Carga y selección de imágenes
+* Configuración de reglas de transformación
+* Generación de jobs.tsv con todas las transformaciones a realizar
+* Construcción y lanzamiento del comando mpiexec
+* Monitoreo del progreso en tiempo real mediante DialogProgreso
+* Visualización del tiempo total de ejecución al finalizar
 
-## 4.2 Módulo de procesamiento
+## 4.2 Motor de procesamiento distribuido (MPI)
 
-Encargado de ejecutar transformaciones sobre imágenes:
+Responsable de coordinar y ejecutar el trabajo entre los nodos de la red:
 
-- Giro horizontal
-- Giro vertical
-- Giro doble
-- Desenfoque
-- Conversión de color
+* Master (pcb, rank 0): lee jobs.tsv, distribuye jobs dinámicamente a los workers y recolecta resultados
+* Workers (pcb/pca/pcc, ranks 1..44): reciben jobs vía MPI_Send/MPI_Recv, ejecutan la transformación llamando a imgTrans.h con paralelismo OpenMP, y devuelven el código de resultado al master
+* El balance dinámico de carga garantiza que ningún nodo quede inactivo mientras haya trabajo pendiente
 
-## 4.3 Módulo de archivos
+## 4.3 Módulo de archivos y transformaciones
 
-Administra:
+Administra la lectura, procesamiento y escritura de cada imagen:
 
-- Lectura BMP
-- Escritura BMP
-- Renombrado automático
-- Carpeta destino
+* Lectura y escritura directa de archivos BMP
+* Transformaciones implementadas en imgTrans.h: espejo horizontal, espejo vertical, espejo doble y desenfoque
+* Renombrado automático con el patrón {base}_{color_key}_{effect_key}_{value_key}.bmp
+* Escritura en carpeta temporal ./Resultados/ y movido a la carpeta de destino configurada por el usuario
 
 # 5. Relación entre interfaz gráfica y procesos internos
 
