@@ -469,12 +469,17 @@ Para la prueba realizada con 120 imágenes y 4 transformaciones por imagen (480 
 | Píxeles totales procesados | 5.35 × 10⁹ píxeles |
 | Tiempo total de ejecución | 128.7242 s |
 | **Throughput del sistema** | **4.16 × 10⁷ píxeles/segundo** |
-# 8 Comparativa de costo: granja propia vs AWS
+
+# 8. Comparativa de costo: granja propia vs AWS
+
 ## 8.1 Metodología
 TODO hacer esta comparación
 
 Para realizar una comparación justa entre el sistema distribuido propio y un servicio en la nube, se toma como referencia el rendimiento de procesadores y se extrapola a dos escenarios de hardware: la granja física del equipo y una instancia AWS equivalente.
+
 El escenario de operación considerado es el definido por la práctica: 8 horas diarias de lunes a viernes, lo que equivale a:`52 semanas × 5 días × 8 horas = 2,080 horas de operación por año`
+
+Para las instancias de Hardware en AWS se escogieron un máximo de 3 instancias (simulando las 3 máquinas de la granja de computadoras), y para que estas tuvieran 8 CPUs virtuales y 32 GBs de RAM, y para lograr esto se unó la instancia de familias m8g, para ser precisos el modelo m8g.2xlarge.
 
 ## 8.2 Costo de opración de la granja propia
 
@@ -500,20 +505,17 @@ Amortización del hardware: TODO en teoría se utilizará de referencia el hardw
 Costo total anual de la granja: [INSERTAR]
 
 ## 8.3 Costo de operación en AWS
-TODO hacer la comparación directo en AWS
-Para la comparativa con AWS se toman como referencia ...
-Instancia AWS:
 
 | Parámetro | Valor |
 |---|---|
-| Tipo de instancia | `[INSERTAR: e.g. c6i.4xlarge]` |
-| vCPUs | `[INSERTAR]` |
-| RAM | `[INSERTAR]` |
-| Precio por hora (on-demand) | `[INSERTAR USD/hr]` |
+| Tipo de instancia | `m8g.2xlarge` |
+| vCPUs | `8` |
+| RAM | `32` |
+| Precio por hora (on-demand) | `0.1417 ` |
 | Horas de operación por año | 2,080 |
-| **Costo anual estimado** | `[INSERTAR USD]` |
+| **Costo anual estimado** | `3575.53` |
 
-Costo anual estimado: TODO
+Costo anual estimado: 3575.53
 
 ## 8.4 Conclusión comparativa TODO
 
