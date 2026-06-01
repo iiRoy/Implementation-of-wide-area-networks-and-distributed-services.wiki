@@ -46,12 +46,14 @@ Por ello, esta práctica no solo evalúa que las transformaciones funcionen corr
 Para este entregable se retomaron las implementaciones previas desarrolladas en lenguaje C y se extendieron con un módulo de procesamiento distribuido basado en MPI. La base de OpenMP desarrollada anteriormente se conserva íntegramente y opera dentro de cada nodo worker.
 
 De forma general, el sistema combina dos niveles de paralelismo:
-- Nivel de red (MPI):
+
+Nivel de red (MPI):
+
 * Patrón master-worker con balance dinámico de carga: el master distribuye jobs a medida que los workers quedan disponibles.
 * Comunicación mediante MPI_Send / MPI_Recv con tres tags: TAG_JOB (enviar trabajo), TAG_DONE (confirmar resultado) y TAG_STOP (señal de terminación).
 * Lanzamiento mediante mpiexec con --hostfile apuntando al machinefile de la red.
 
-- Nivel de nodo (OpenMP):
+Nivel de nodo (OpenMP):
 
 * Lectura y escritura directa de archivos BMP.
 * Implementación de transformaciones de imagen mediante funciones específicas en imgTrans.h.
@@ -61,27 +63,39 @@ De forma general, el sistema combina dos niveles de paralelismo:
 
 ## 2.3 Requerimientos establecidos por la práctica
 
-De acuerdo con la consigna del profesor, la aplicación debe cumplir con los siguientes requerimientos funcionales:
+De acuerdo con la consigna del entregable final, el sistema debe cumplir con los siguientes requerimientos:
 
-- Permitir al usuario arrastrar hasta 10 imágenes hacia la interfaz.
-- Permitir la selección del tipo de procesamiento que se aplicará al conjunto de imágenes.
-- Mostrar dentro de la interfaz todos los elementos visuales requeridos en el ejemplo proporcionado.
-- Generar archivos de salida con el nombre original más un acrónimo alusivo a la transformación aplicada.
-- Documentar dentro de la wiki todos los elementos gráficos de la interfaz.
-- Explicar qué acción o proceso detona cada componente visual.
-- Incluir un video demostrativo que compruebe el funcionamiento completo del proyecto.
+Sistema distribuido:
+
+* Procesar 50 imágenes de gran formato por computadora en la red, usando OpenMP.
+* Generar por cada imagen las siguientes seis salidas: escala de grises, espejo horizontal a color, espejo vertical a color, espejo horizontal en escala de grises, espejo vertical en escala de grises, y desenfoque con kernel entre 55 y 155.
+* Almacenar cada archivo de salida con el nombre original más un sufijo que identifique la transformación.
+* Determinar el número de píxeles totales procesados por el sistema distribuido, expresado en notación científica.
+* Comparar el costo de operación anual del sistema distribuido contra un servicio equivalente en AWS, considerando 8 horas diarias de lunes a viernes.
+* Entregar los resultados en un reporte en GitHub y una presentación de 5 minutos.
+
+Interfaz gráfica:
+
+* Permitir seleccionar una carpeta con hasta 600 archivos a procesar.
+* Mostrar la carpeta donde se encuentran los archivos de salida ya procesados.
+* Mostrar un elemento gráfico que estime el tiempo restante de procesamiento.
+* Mostrar las métricas de rendimiento y la comparativa de costos dentro de la interfaz.
+* Incluir un submenú con los nombres de los miembros del equipo.
 
 ## 2.4 Convención de nombres para archivos de salida
 
-Cada archivo resultante debe conservar el nombre base de la imagen original y agregar un sufijo que identifique la transformación aplicada. Por ejemplo:
+Cada archivo resultante sigue el patrón:
 
-- `FotoA.bmp -> FotoA_vg.bmp`
-- `FotoA.bmp -> FotoA_vc.bmp`
+`{base}_{color_key}_{effect_key}_{value_key}.bmp`
 
-Donde el sufijo representa la operación realizada sobre la imagen. Esta convención permite identificar con claridad el resultado de cada procesamiento sin perder la referencia del archivo de origen.
+Donde color_key indica los canales activos (RGB, R-G, RGB-G, etc.), effect_key indica la operación (INV o DES) y value_key indica la dirección o el kernel aplicado. Por ejemplo:
+
+TransformaciónEjemplo de salidaEspejo horizontal a colorD1_RGB_INV_HOR.bmpEspejo vertical a colorD1_RGB_INV_VER.bmpEspejo horizontal en grisesD1_RGB-G_INV_HOR.bmpEspejo vertical en grisesD1_RGB-G_INV_VER.bmpDesenfoque kernel 34 a colorD6_RGB_DES_34.bmpDesenfoque kernel 34 en grisesD1_RGB-G_DES_34.bmp
+
+Esta convención permite identificar con claridad el resultado de cada procesamiento sin perder la referencia del archivo de origen.
 
 > [!NOTE]
-> En esta etapa del proyecto, la documentación no debe centrarse únicamente en el algoritmo de transformación, sino también en cómo la interfaz gráfica organiza, activa y comunica dichas operaciones al usuario.
+> El nombre de salida se construye automáticamente en MainWindow.build_jobs_file() a partir de la selección de canales, efecto y valor configurados por el usuario en la interfaz.
 
 ### 2.5 Hardware del equipo
 
@@ -92,15 +106,12 @@ Las pruebas se ejecutaron dentro las siguientes máquinas:
 | A  | Abigail  | Linux (CachyOS)   | 12    | 30.59 GB       | Performance       | 4.6 GHz    | 6       | AMD Ryzen 5 7535HS     |
 | B  | Rodrigo  | Linux (CachyOS)   | 16    | 14.86 GB       | Performance       | 4.79 GHz   | 8       | AMD Ryzen 7 6800HS     |
 | C  | Álvaro   | Linux (CachyOS)   | 16    | 31.7 GB        | Performance       | 2.3 GHz    | 8       | Intel i7-11800H 11 gen |
-| D  | Humberto | MacOs (Tahoe)    | 12     | 16 GB          | Performance       | 3.7 GHz    | 12       | Intel i5-9300H  11 gen |
 
 Esto ya sugiere una base importante para interpretar resultados:
 
 - La laptop ```B``` y la laptop ```C``` tienen la mayor cantidad de hilos, con ```16``` cada una.
 - La laptop ```C``` y la laptop ```B``` tienen la misma cantidad de hilos y núcleos, pero la ```C``` cuenta con mucha más memoria RAM utilizable.
-- La laptop ```A``` y la laptop ```D``` tienen ```12``` hilos, por lo que la ```D``` no es la de menor cantidad de hilos lógicos frente a ```A```.
-- La laptop ```A```, ```B``` y ```C``` usan ```Linux (CachyOS)```, mientras que la laptop ```D``` usa ```MacOs (Tahoe)```, lo que puede influir en los resultados obtenidos.
-- En términos de memoria disponible, la laptop ```A```, ```C``` se encuentran en valores cercanos a ```32 GB```, mientras que la laptop ```B``` y ```D``` tienen una capacidad considerablemente menor.
+- En términos de memoria disponible, la laptop ```A```, ```C``` se encuentran en valores cercanos a ```32 GB```, mientras que la laptop ```B``` tiene una capacidad considerablemente menor.
 
 > [!NOTE]
 > Diferencias en frecuencia, cantidad de hilos, memoria RAM y sistema operativo influyen directamente en el desempeño observado y en cómo escala el paralelismo.
