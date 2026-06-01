@@ -488,21 +488,25 @@ El costo anual de la granja física considera dos factores
 Consumo eléctrico
 | Nodo | TDP aproximado | Horas/año | Costo kWh (MX) | Costo anual |
 |---|---|---|---|---|
-| `pcb` (Rodrigo) | `[INSERTAR W]` | 2,080 | `[INSERTAR]` | `[INSERTAR]` |
-| `pca` (Abigail) | `[INSERTAR W]` | 2,080 | `[INSERTAR]` | `[INSERTAR]` |
-| `pcc` (Alvaro) | `[INSERTAR W]` | 2,080 | `[INSERTAR]` | `[INSERTAR]` |
-| **Total electricidad** | | | | `[INSERTAR]` |
+| `pcb` (Rodrigo) | `15 W` | 2,080 | `1.125` | `$2,340` |
+| `pca` (Abigail) | `15 W` | 2,080 | `1.125` | `$2,340` |
+| `pcc` (Alvaro) | `15 W` | 2,080 | `1.125` | `$2,340` |
+| **Total electricidad** | | | | `$7,020` |
 
-Amortización del hardware: TODO en teoría se utilizará de referencia el hardware elegido por el profe, esta área solo está como dummy, se deberá de detallar bien
+> [!Sobre Electricidad]
+> Se utilizaron las tarifas de electricidad considerando un servicio doméstico con Tarifa 1 para el mes de Junio del 2026.
 
-| Nodo | Costo del equipo | Vida útil estimada | Costo anual amortizado |
+| Nodo | Costo del equipo | Vida útil estimada |
 |---|---|---|---|
-| `pcb` | `[INSERTAR]` | 5 años | `[INSERTAR]` |
-| `pca` | `[INSERTAR]` | 5 años | `[INSERTAR]` |
-| `pcc` | `[INSERTAR]` | 5 años | `[INSERTAR]` |
-| **Total amortización** | | | `[INSERTAR]` |
+| `pcb` | `$7,399` | 3 años |
+| `pca` | `$7,399` | 3 años |
+| `pcc` | `$7,399` | 3 años |
+| **Total** |$22,197 |
 
-Costo total anual de la granja: [INSERTAR]
+Costo total anual de la granja: $14,419
+
+> [!Sobre Computadoras]
+> Para la cotización de las computadoras para el costo anual se dividió su costo por su vida útil estimada, por lo cuál el costo anual considera el momento en el que estas dejen de funcionar y deban ser remplazadas.
 
 ## 8.3 Costo de operación en AWS
 
@@ -511,11 +515,11 @@ Costo total anual de la granja: [INSERTAR]
 | Tipo de instancia | `m8g.2xlarge` |
 | vCPUs | `8` |
 | RAM | `32` |
-| Precio por hora (on-demand) | `0.1417 ` |
+| Precio por hora (on-demand) | `2.46 ` |
 | Horas de operación por año | 2,080 |
-| **Costo anual estimado** | `3575.53` |
+| **Costo anual estimado** | `$62,052.6` |
 
-Costo anual estimado: 3575.53
+Costo anual estimado: $62,052.6
 
 ## 8.4 Conclusión comparativa TODO
 
