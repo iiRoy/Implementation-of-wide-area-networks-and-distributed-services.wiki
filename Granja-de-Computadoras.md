@@ -397,7 +397,15 @@ DialogSeleccionImagenes:
 El script build_ui.sh automatiza la compilación completa del proyecto. Debe ejecutarse una vez antes de usar la aplicación, o cada vez que se modifiquen los archivos .ui o el código C.
 Dependencias requeridas:
 
-tablaatblatbatbalta
+| Dependencia | Para qué |
+|---|---|
+| `pyuic6` | Convertir archivos `.ui` de Qt Designer a `.py` |
+| `gcc` | Compilar el procesador local con OpenMP |
+| `mpicc` | Compilar el procesador distribuido MPI+OpenMP |
+| `libgomp` | Librería OpenMP (normalmente incluida con GCC) |
+| `openmpi` / `libopenmpi-dev` | Librería MPI para compilación y ejecución |
+| `Python 3` + `PyQt6` | Interfaz gráfica |
+| `mpiexec` | Lanzar procesos MPI en tiempo de ejecución (incluido en Open MPI) |
 
 Pasos que realiza el script:
 1. Convierte PixFarm.ui → ui/ui_pixfarm.py (ventana principal)
@@ -454,6 +462,14 @@ Para la prueba realizada:
 
 `Píxeles totales procesados = [TODO pixeles] × 10^N píxeles`
 `Throughput del sistema     = [TODO formula] × 10^N píxeles/segundo`
+
+# 8 Comparativa de costo: granja propia vs AWS
+## 8.1 Metodología
+TODO hacer esta comparación
+
+Para realizar una comparación justa entre el sistema distribuido propio y un servicio en la nube, se toma como referencia el rendimiento de procesadores y se extrapola a dos escenarios de hardware: la granja física del equipo y una instancia AWS equivalente.
+El escenario de operación considerado es el definido por la práctica: 8 horas diarias de lunes a viernes, lo que equivale a:`52 semanas × 5 días × 8 horas = 2,080 horas de operación por año`
+
 
 # 7. Conclusiones
 ## Conclusión general
