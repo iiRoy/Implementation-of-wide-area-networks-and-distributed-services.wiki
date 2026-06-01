@@ -497,11 +497,11 @@ Consumo eléctrico
 > Se utilizaron las tarifas de electricidad considerando un servicio doméstico con Tarifa 1 para el mes de Junio del 2026.
 
 | Nodo | Costo del equipo | Vida útil estimada |
-|---|---|---|---|
+|---|---|---|
 | `pcb` | `$7,399` | 3 años |
 | `pca` | `$7,399` | 3 años |
 | `pcc` | `$7,399` | 3 años |
-| **Total** |$22,197 |
+| **Total** |$22,197 | |
 
 Costo total anual de la granja: $14,419
 
