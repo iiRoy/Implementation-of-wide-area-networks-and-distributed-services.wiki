@@ -12,17 +12,19 @@
 
 # 1. Objetivo
 
-Esta wiki tiene como objetivo documentar el desarrollo de una aplicación capaz de procesar imágenes BMP mediante una interfaz gráfica. El sistema debe permitir al usuario cargar hasta 10 imágenes, seleccionar una transformación y aplicar dicho procesamiento al conjunto completo, generando los archivos de salida de forma ordenada y con una nomenclatura consistente.
+Esta wiki tiene como objetivo documentar el desarrollo de una aplicación capaz de procesar imágenes BMP mediante un sistema distribuido controlado desde una interfaz gráfica. El sistema distribuye la carga de trabajo entre tres equipos conectados en red, aplicando transfomraciones en paralelo sobre conjuntos de hasta 600 imágenes y generando los archivos de salida con una nomenclatura consistente.
 
 De manera más específica, se busca:
 
-- Desarrollar una interfaz gráfica que permita cargar imágenes mediante arrastre.
-- Integrar las transformaciones solicitadas en la actividad anterior dentro de un flujo de uso claro para el usuario.
-- Permitir que una sola selección de procesamiento se aplique al conjunto de imágenes cargadas.
-- Generar automáticamente los archivos de salida con el nombre original más un acrónimo alusivo a la transformación realizada.
+- Desarrollar una interfaz gráfica que permita cargar imágenes mediante arrastre y configurar las transformaciones a aplicar.
+- Distribuir el procesamiento entre los equipos de la red mediante un esquema master-worker con MPI.
+- Aplicar paralelismo a nivel de datos dentro de cada nodo usando OpenMP.
+- Generar hasta seis saldias por imágen: espejo horizontal, vertical en color y escala de grises además de desenfoque configurable. 
+- Generar automáticamente los archivos de salida con el nombre original más un sufijo que identifique la transformación realizada.
+- Medir el rendimiento del sistema distribuido en píxeles procesados por segundo, expresado en notación científica.
+- Comparar el costo operativo anual de la granja propia contra un servicio equivalente en AWS.
 - Documentar la relación entre cada elemento gráfico de la interfaz y el proceso interno que ejecuta.
 - Presentar evidencia visual del funcionamiento completo del proyecto mediante un video demostrativo.
-
 ---
 
 # 2. Contexto experimental
