@@ -304,22 +304,7 @@ Si alguna librería dinámica falta (por ejemplo libmpi.so), aparece el nombre d
 [0,2]<stdout>:pcc`
 
 # 4. Arquitectura general del sistema
-El sistema se organiza en tres capas que interactúan de forma secuencial durante la ejecución:
-`GUI (Python/Qt)
-     │
-     ├─── genera ──────► jobs.tsv
-     │
-     └─── lanza ───────► mpiexec
-                              │
-                    ┌─────────┴──────────┐
-                    ▼                    ▼
-             Master (rank 0)      Workers (rank 1..N)
-               pcb — coordina      pcb / pca / pcc
-                    │               OpenMP por nodo
-                    └── distribuye jobs dinámicamente
-                              │
-                              ▼
-                    Archivos BMP de salida`
+El sistema se organiza en tres capas que interactúan de forma secuencial durante la ejecución.
 
 ## 4.1 Interfaz gráfica (GUI)
 
@@ -351,38 +336,124 @@ Administra la lectura, procesamiento y escritura de cada imagen:
 
 # 5. Relación entre interfaz gráfica y procesos internos
 
-| Elemento gráfico | Acción del usuario | Proceso interno ejecutado |
-|-----------------|-------------------|---------------------------|
-| Botón "Cargar imágenes" | Seleccionar archivos | Lectura y validación BMP |
-| Drag & Drop | Arrastrar imágenes | Registro automático en lista |
-| Checkbox imagen | Activar/desactivar imagen | Marcar imagen para procesamiento |
-| Dropdown de reglas | Elegir efecto | Configuración de función a ejecutar |
-| Input Threads | Definir número de hilos | omp_set_num_threads() |
-| Selector carpeta | Elegir destino | Guardar ruta de salida |
-| Botón Procesar | Ejecutar transformación | Procesamiento paralelo |
-| Tiempo de ejecución| Mostrar duración | omp_get_wtime() |
-| Botón Acerca de | Ver información | Mostrar ventana secundaria |
+Ventana principal (MainWindow)
+
+| Elemento gráfico | Widget | Acción del usuario | Proceso interno ejecutado |
+|---|---|---|---|
+| Botón "Cargar imágenes" | `btnCargarImagenes` | Click | Abre `QFileDialog` filtrando `.bmp`; agrega rutas a `loaded_images` y crea ítems con miniaturas en `listImagenes` |
+| Lista de imágenes | `listImagenes` | Arrastrar archivos | `eventFilter()` intercepta drag & drop; llama `agregar_imagenes_desde_paths()` |
+| Botón "Eliminar imagen" | `btnEliminarImagen` | Click | Elimina ítems seleccionados de `listImagenes`, `loaded_images` y `selected_images` |
+| Botón "Limpiar lista" | `btnLimpiarLista` | Click | Vacía `listImagenes`, `loaded_images` y `selected_images` |
+| Contador de imágenes | `lblCantidadImagenes` | — | Actualizado automáticamente por `_actualizar_estado_imagenes()` tras cualquier cambio en la lista |
+| Campo ruta de guardado | `txtRutaGuardado` | Click | Abre `QFileDialog.getExistingDirectory()`; actualiza el campo con la nueva ruta |
+| Spinner de hilos | `txtNumberThreads` | Cambiar valor | Controla el parámetro `--threads N` que se pasa a `para_image_mpi` al ejecutar |
+| Botón "Seleccionar color" | `btnSeleccionColor` | Click | Abre `DialogColores`; al confirmar actualiza `current_color_selection` y `lblPreviewNombre` |
+| ComboBox efecto | `cmbEfecto` | Cambiar selección | Alterna entre vista de `cmbGiro` y `spinKernel`; actualiza `lblPreviewNombre` |
+| ComboBox giro | `cmbGiro` | Cambiar selección | Actualiza `lblPreviewNombre` en tiempo real |
+| SpinBox kernel | `spinKernel` | Cambiar valor | Actualiza `lblPreviewNombre` en tiempo real |
+| Label preview nombre | `lblPreviewNombre` | — | Actualizado por `_actualizar_preview_nombre()`; muestra el nombre de salida que tendría la primera imagen con la regla actual |
+| Botón "Agregar regla" | `btnAgregarRegla` | Click | Crea un objeto `Rule` con los valores del editor y lo agrega a `self.rules` y `rulesTable` |
+| Botón "Editar regla" | `btnEditarRegla` | Click | Reemplaza la regla en la fila seleccionada de `rulesTable` con los valores actuales del editor |
+| Botón "Eliminar regla" | `btnEliminarRegla` | Click | Elimina las filas seleccionadas de `self.rules` y `rulesTable` |
+| Tabla de reglas | `rulesTable` | Click en fila | `_cargar_regla_seleccionada_en_editor()` carga los valores de esa regla de vuelta al editor |
+| Botón "Seleccionar imágenes..." | `btnSeleccionarImagenesDestino` | Click | Abre `DialogSeleccionImagenes`; al confirmar actualiza `selected_images` |
+| Botón "Ejecutar" | `btnEjecutarPrograma` | Click | Valida reglas e imágenes → verifica `machinefile` → genera `jobs.tsv` → construye comando `mpiexec` → abre `DialogProgreso` → lanza `QProcess` |
+| Campo tiempo de ejecución | `txtTiempoEjecucion` | — | Actualizado por `mpi_finalizado()` con el tiempo total al terminar `mpiexec` |
+
+DialogProgreso:
+
+| Elemento gráfico | Widget | Acción del usuario | Proceso interno ejecutado |
+|---|---|---|---|
+| Barra de progreso | `progressBar` | — | Actualizada por `QTimer` cada segundo y cada vez que llega una línea `FIN` en stdout; valor = `(completadas/total)*100` |
+| Label porcentaje | `lblPorcentaje` | — | Texto sincronizado con la barra: "42%" |
+| Label estado | `lblEstado` | — | Texto: "Procesadas X de Y transformaciones" |
+| Label tiempo | `lblTiempo` | — | "Tiempo transcurrido: Xm Ys \| Tiempo estimado restante: Ym Zs" |
+| Label último evento | `lblUltimoEvento` | — | Última línea significativa de stdout de `mpiexec`, truncada a 180 caracteres |
+| Botón "Cancelar" | `btnCancelar` | Click | Llama `cancelar_mpi()`: activa `cancel_requested=True`, detiene el `QTimer` y envía `SIGKILL` al proceso `mpiexec` |
+
+DialogColores:
+
+| Elemento gráfico | Widget | Acción del usuario | Proceso interno ejecutado |
+|---|---|---|---|
+| Checkbox Rojo | `chkRojo` | Toggle | Activa/desactiva canal R; cambia estilo visual al confirmar |
+| Checkbox Verde | `chkVerde` | Toggle | Activa/desactiva canal G |
+| Checkbox Azul | `chkAzul` | Toggle | Activa/desactiva canal B |
+| Checkbox Grises | `chkGris` | Toggle | Activa conversión a escala de grises; cambia visualmente los demás checkboxes a gris |
+| Botón "Aplicar" | `btnAplicarColor` | Click | Valida que al menos un canal RGB esté activo; si no, muestra advertencia; si sí, llama `accept()` |
+| Botón "Cancelar" | `btnCancelarColor` | Click | Llama `reject()`; descarta cambios |
+
+DialogSeleccionImagenes:
+| Elemento gráfico | Widget | Acción del usuario | Proceso interno ejecutado |
+|---|---|---|---|
+| Lista con checkboxes | `listSeleccionImagenes` | Toggle checkbox por ítem | Cambia el estado `Checked`/`Unchecked` del ítem |
+| Botón "Aplicar" | `btnAceptarSeleccion` | Click | Llama `accept()`; la ventana principal lee `get_selected_images()` filtrando ítems marcados |
+| Botón "Cancelar" | `btnCancelarSeleccion` | Click | Llama `reject()`; `selected_images` no cambia |
+
 
 # 6. Flujo de operación del usuario
 
 ## 6.1 Instrucciones Realizadas en build_ui.sh
-1. Transforma el archvio PixFarm.ui en un .py para crear los elementos de la ventana principal, como los botones y las opciones, de tal manera que puedan llamarse para aplicaar funciones de nuesro archivo para_image.c
-2. Convierte el archvio dialog_colores.ui en un .py, encargándose de la ventana de "Selección de Colores" para generar una ventana la cuál contiene la escala de colores a emplear.
-3. El archivo dialog_seleccion_imagenes.ui igualmente se compila en un .py para generar al ventana de "Selección de Imágenes", donde el usuario puede escoger que archivos desea subir.
-4. Compila el archivo para_image.c el cuál realiza las transformaciones, y agrega optimizaciones para el Hardware del dispositivo actual y acticva OpenMP para paralelizar tareas.
-5. Indica en la terminal que haya convertido las imágenes correctamente.
-6. Ejecuta el archivo main.py para llamar el archivo main_window.py para posteriormente establecer la conexión con el archivo ejecutable de para_image.c para ejecutar sus funciones por medio de los botones y otros componentes en las ventanas.
 
-## 6.2 Pasos Realizados por el Usuario 
-1. Abrir aplicación/Correr ./build_ui.sh.
-2. Cargar imágenes BMP.
-3. Seleccionar imágenes objetivo.
-4. Agregar reglas de transformación para las imágenes.
-4.1 Configurar colores / kernel / threads.
-5. Seleccionar carpeta destino.
-6. Ejecutar procesamiento.
-7. Visualizar tiempo de ejecución.
-8. Consultar archivos generados.
+El script build_ui.sh automatiza la compilación completa del proyecto. Debe ejecutarse una vez antes de usar la aplicación, o cada vez que se modifiquen los archivos .ui o el código C.
+Dependencias requeridas:
+
+tablaatblatbatbalta
+
+Pasos que realiza el script:
+1. Convierte PixFarm.ui → ui/ui_pixfarm.py (ventana principal)
+2. Convierte dialog_colores.ui → ui/ui_dialog_colores.py (selector de colores)
+3. Convierte dialog_seleccion_imagenes.ui → ui/ui_dialog_seleccion_imagenes.py (selector de imágenes)
+4. Convierte dialog_progreso.ui → ui/ui_dialog_progreso.py (diálogo de progreso) ★ nuevo
+5. Compila para_image.c con gcc + OpenMP → binario func/para_image
+6. Compila para_image_mpi.c con mpicc + OpenMP → binario func/para_image_mpi ★ nuevo
+7. Imprime mensaje de confirmación en terminal
+8. Lanza la aplicación con python main.py
+
+## 6.2 Verificación de la granja antes de ejecutar
+Antes de lanzar el procesamiento distribuido por primera vez, se recomienda ejecutar check_file.sh para confirmar que todos los nodos tienen el binario correctamente instalado y que la conectividad MPI funciona:
+`./check_file.sh`
+Si todos los nodos responden correctamente, la salida mostrará OK por cada nodo y los tres hostnames en la prueba de conectividad MPI. Ver sección 3.5 para más detalle.
+
+## 6.3 Pasos realizados por el usuario
+
+1. Ejecutar ./build_ui.sh para compilar y lanzar la aplicación.
+2. Cargar imágenes BMP desde botón o arrastrándolas a la lista (hasta 600 archivos).
+3. Seleccionar qué imágenes serán procesadas desde "Seleccionar imágenes...".
+4. Configurar las reglas de transformación:
+4.1 Seleccionar efecto (inversión o desenfoque) y su valor (dirección o kernel).
+4.2 Configurar canales de color y escala de grises desde "Seleccionar color".
+4.3 Agregar la regla a la tabla con "Agregar regla". Repetir para cada transformación deseada.
+5. Configurar el número de hilos OpenMP por nodo.
+6. Seleccionar la carpeta de destino para los archivos de salida.
+7. Ejecutar el procesamiento con "Ejecutar" — se abre el diálogo de progreso automáticamente.
+8. Monitorear el avance, tiempo transcurrido y ETA en el diálogo de progreso.
+9. Al finalizar, consultar el tiempo total de ejecución en la ventana principal.
+10. Consultar los archivos generados en la carpeta de destino configurada.
+
+# 7. Métricas de rendimiento
+## 7.1 Metología
+
+El rendimiento del sistema distribuido se mide en términos de píxeles procesados por segundo, considerando tanto las lecturas como las escrituras realizadas sobre cada imagen durante la ejecución.
+
+El cálculo se basa en tres valores:
+* Píxeles totales: ancho × alto de cada imagen del banco de datos.
+* Total de operaciones: cada imagen se lee una vez por transformación y genera una escritura por cada salida producida.
+* Tiempo total: tiempo reportado por mpiexec al finalizar el procesamiento completo.
+
+La fórmula aplicada es:
+
+throughput = píxeles_totales ÷ tiempo_total_segundos`
+
+Para la prueba realizada:
+* 120 imágenes procesadas en total
+* 4 transformaciones por imagen (1 desenfoque + 3 inversiones) → 120 lecturas + 480 escrituras = 600 operaciones totales
+* Píxeles totales: TODO falta poner la cantidad de pixeles total aún faltante
+* Tiempo total de ejecución: TODO falta poner el tiempo total de ejecución de la prueba registrada en video
+
+## 7.2 Resultado
+
+`Píxeles totales procesados = [TODO pixeles] × 10^N píxeles`
+`Throughput del sistema     = [TODO formula] × 10^N píxeles/segundo`
 
 # 7. Conclusiones
 ## Conclusión general
