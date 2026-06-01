@@ -4,11 +4,11 @@
 
 # Abstract
 
-> Este trabajo documenta el desarrollo de una aplicación para el procesamiento de imágenes BMP a partir de una interfaz gráfica orientada a la interacción directa con el usuario. La aplicación permite cargar múltiples imágenes mediante arrastre, seleccionar una transformación para el conjunto de archivos y ejecutar el procesamiento correspondiente utilizando como base las rutinas desarrolladas previamente en lenguaje C.
+> Este trabajo documenta el desarrollo de una aplicación de escritorio para el procesamiento distribuido de imágenes BMP, compuesta por una interfaz gráfica y un sistema de cómputo en red formado por tres equipos. La aplicación permite cargar hasta 600 imágenes, definir reglas de transformación y distribuir la carga de trabajo entre los nodos disponibles mediante MPI, aprovechando además el paralelismo a nivel de datos con OpenMP dentro de cada máquina.
 >
-> El sistema retoma las transformaciones implementadas en la actividad anterior y las integra dentro de una interfaz que facilita su uso, organización y ejecución. Además, se establece una convención de nombrado para los archivos de salida, de modo que cada imagen procesada conserve el nombre original acompañado de un acrónimo representativo de la transformación aplicada.
+> El sistema extiende las rutinas de transformación desarrolladas previamente en lenguaje C e implementa un esquema master-worker donde un proceso coordinador distribuye dinámicamente los trabajos a los nodos de procesamiento. Cada imagen puede generar hasta seis salidas distintas, espejo horizontal y vertical en color y escala de grises, además de desenfoque configurable, almacenadas con una nomenclatura que identifica la transformación aplicada.
 >
-> Asimismo, esta wiki describe la conexión entre los componentes gráficos y los procesos internos del programa, detallando qué acción detona cada elemento visual dentro de la aplicación. Finalmente, se incorpora evidencia en video para demostrar el funcionamiento completo del sistema.
+> Adicionalmente, esta wiki documenta la arquitectura del sistema distribuido, la relación entre cada elemento gráfico de la interfaz y el proceso interno que ejecuta, las métricas de rendimiento obtenidas expresadas en notación científica, y una comparativa de costo operativo anual frente a un servicio equivalente en AWS. Se incluye evidencia en video del funcionamiento completo del sistema.
 
 # 1. Objetivo
 
