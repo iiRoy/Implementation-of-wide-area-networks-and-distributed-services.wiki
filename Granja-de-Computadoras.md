@@ -31,28 +31,33 @@ De manera más específica, se busca:
 
 ## 2.1 Descripción general del sistema
 
-El sistema propuesto corresponde a una aplicación de escritorio orientada al procesamiento de imágenes BMP. Su finalidad es ofrecer una capa de interacción gráfica sobre las rutinas de transformación desarrolladas previamente, de modo que el usuario no dependa exclusivamente de la ejecución manual desde código o terminal.
+El sistema propuesto corresponde a una aplicación de escritorio orientada al procesamiento distribuido de imágenes BMP. Su finalidad es ofrecer una capa de interacción gráfica que coordine la ejecución de transformaciones sobre múltiples equipos en red, de modo que el usuario no dependa de la ejecución manual desde terminal y el trabajo se distribuya automáticamente entre los nodos disponibles.
 
-A diferencia de la actividad anterior, donde el énfasis principal estaba en las rutinas de procesamiento, en esta etapa el foco se encuentra en la integración entre dos partes fundamentales:
+A diferencia del entregable intermedio, donde el énfasis estaba en la integración entre la interfaz gráfica y las rutinas de procesamiento local, en esta etapa el foco se encuentra en la coordinación entre tres componentes fundamentales:
 
-1. La interfaz gráfica, encargada de la carga, organización y selección de acciones.
-2. El módulo de procesamiento, encargado de ejecutar la transformación elegida sobre cada imagen.
+1. La interfaz gráfica, encargada de la carga de imágenes, configuración de reglas y monitoreo del progreso.
+2. El coordinador MPI (master), encargado de distribuir dinámicamente los trabajos entre los nodos de la red.
+3. Los workers MPI, encargados de ejecutar las transformaciones en paralelo dentro de cada máquina usando OpenMP.
 
-Por ello, esta práctica no solo evalúa que las transformaciones funcionen correctamente, sino también que la interacción entre interfaz y procesamiento esté bien definida, documentada y demostrada.
+Por ello, esta práctica no solo evalúa que las transformaciones funcionen correctamente, sino también que la distribución de carga entre equipos esté bien implementada, documentada y demostrada con métricas de rendimiento.
 
 ## 2.2 Base técnica utilizada
 
-Para este ejercicio se retomaron cuatro implementaciones previas desarrolladas en lenguaje C. En ellas se identifican rutinas orientadas al procesamiento de imágenes BMP, así como el uso de OpenMP para dividir el trabajo en secciones paralelas.
+Para este entregable se retomaron las implementaciones previas desarrolladas en lenguaje C y se extendieron con un módulo de procesamiento distribuido basado en MPI. La base de OpenMP desarrollada anteriormente se conserva íntegramente y opera dentro de cada nodo worker.
 
-De forma general, los códigos compartidos muestran las siguientes características:
+De forma general, el sistema combina dos niveles de paralelismo:
+- Nivel de red (MPI):
+* Patrón master-worker con balance dinámico de carga: el master distribuye jobs a medida que los workers quedan disponibles.
+* Comunicación mediante MPI_Send / MPI_Recv con tres tags: TAG_JOB (enviar trabajo), TAG_DONE (confirmar resultado) y TAG_STOP (señal de terminación).
+* Lanzamiento mediante mpiexec con --hostfile apuntando al machinefile de la red.
 
-- Lectura y escritura directa de archivos BMP.
-- Implementación de transformaciones de imagen a partir de funciones específicas.
-- Uso de `omp_set_num_threads()` para definir la cantidad de hilos.
-- Uso de `omp_get_wtime()` para medir tiempos de ejecución.
-- Ejecución concurrente de tareas mediante `#pragma omp parallel`, `#pragma omp sections`, `#pragma omp for`.
+- Nivel de nodo (OpenMP):
 
-Estas implementaciones constituyen la base funcional del proyecto actual, ya que proporcionan las operaciones que posteriormente deben ser invocadas desde la interfaz gráfica.
+* Lectura y escritura directa de archivos BMP.
+* Implementación de transformaciones de imagen mediante funciones específicas en imgTrans.h.
+* Uso de omp_set_num_threads() para definir la cantidad de hilos por nodo.
+* Uso de omp_get_wtime() para medir tiempos de ejecución por job.
+* Ejecución concurrente mediante #pragma omp parallel for schedule(static) dentro de cada función de transformación.
 
 ## 2.3 Requerimientos establecidos por la práctica
 
