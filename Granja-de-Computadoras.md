@@ -90,7 +90,14 @@ Cada archivo resultante sigue el patrón:
 
 Donde color_key indica los canales activos (RGB, R-G, RGB-G, etc.), effect_key indica la operación (INV o DES) y value_key indica la dirección o el kernel aplicado. Por ejemplo:
 
-TransformaciónEjemplo de salidaEspejo horizontal a colorD1_RGB_INV_HOR.bmpEspejo vertical a colorD1_RGB_INV_VER.bmpEspejo horizontal en grisesD1_RGB-G_INV_HOR.bmpEspejo vertical en grisesD1_RGB-G_INV_VER.bmpDesenfoque kernel 34 a colorD6_RGB_DES_34.bmpDesenfoque kernel 34 en grisesD1_RGB-G_DES_34.bmp
+| Transformación | Ejemplo de salida |
+|---|---|
+| Espejo horizontal a color | `D1_RGB_INV_HOR.bmp` |
+| Espejo vertical a color | `D1_RGB_INV_VER.bmp` |
+| Espejo horizontal en grises | `D1_RGB-G_INV_HOR.bmp` |
+| Espejo vertical en grises | `D1_RGB-G_INV_VER.bmp` |
+| Desenfoque kernel 34 a color | `D6_RGB_DES_34.bmp` |
+| Desenfoque kernel 34 en grises | `D1_RGB-G_DES_34.bmp` |
 
 Esta convención permite identificar con claridad el resultado de cada procesamiento sin perder la referencia del archivo de origen.
 
