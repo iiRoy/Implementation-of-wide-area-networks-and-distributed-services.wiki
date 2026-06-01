@@ -493,7 +493,7 @@ Consumo eléctrico
 | `pcc` (Alvaro) | `15 W` | 2,080 | `1.125` | `$2,340` |
 | **Total electricidad** | | | | `$7,020` |
 
-> [!Sobre Electricidad]
+> [!IMPORTANT]
 > Se utilizaron las tarifas de electricidad considerando un servicio doméstico con Tarifa 1 para el mes de Junio del 2026.
 
 | Nodo | Costo del equipo | Vida útil estimada |
@@ -505,7 +505,7 @@ Consumo eléctrico
 
 Costo total anual de la granja: $14,419
 
-> [!Sobre Computadoras]
+> [!IMPORTANT]
 > Para la cotización de las computadoras para el costo anual se dividió su costo por su vida útil estimada, por lo cuál el costo anual considera el momento en el que estas dejen de funcionar y deban ser remplazadas.
 
 ## 8.3 Costo de operación en AWS
