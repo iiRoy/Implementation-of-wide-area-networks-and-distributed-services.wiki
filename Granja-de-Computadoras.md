@@ -470,20 +470,71 @@ TODO hacer esta comparación
 Para realizar una comparación justa entre el sistema distribuido propio y un servicio en la nube, se toma como referencia el rendimiento de procesadores y se extrapola a dos escenarios de hardware: la granja física del equipo y una instancia AWS equivalente.
 El escenario de operación considerado es el definido por la práctica: 8 horas diarias de lunes a viernes, lo que equivale a:`52 semanas × 5 días × 8 horas = 2,080 horas de operación por año`
 
+## 8.2 Costo de opración de la granja propia
 
-# 7. Conclusiones
+El costo anual de la granja física considera dos factores
+
+Consumo eléctrico
+| Nodo | TDP aproximado | Horas/año | Costo kWh (MX) | Costo anual |
+|---|---|---|---|---|
+| `pcb` (Rodrigo) | `[INSERTAR W]` | 2,080 | `[INSERTAR]` | `[INSERTAR]` |
+| `pca` (Abigail) | `[INSERTAR W]` | 2,080 | `[INSERTAR]` | `[INSERTAR]` |
+| `pcc` (Alvaro) | `[INSERTAR W]` | 2,080 | `[INSERTAR]` | `[INSERTAR]` |
+| **Total electricidad** | | | | `[INSERTAR]` |
+
+Amortización del hardware: TODO en teoría se utilizará de referencia el hardware elegido por el profe, esta área solo está como dummy, se deberá de detallar bien
+
+| Nodo | Costo del equipo | Vida útil estimada | Costo anual amortizado |
+|---|---|---|---|
+| `pcb` | `[INSERTAR]` | 5 años | `[INSERTAR]` |
+| `pca` | `[INSERTAR]` | 5 años | `[INSERTAR]` |
+| `pcc` | `[INSERTAR]` | 5 años | `[INSERTAR]` |
+| **Total amortización** | | | `[INSERTAR]` |
+
+Costo total anual de la granja: [INSERTAR]
+
+## 8.3 Costo de operación en AWS
+TODO hacer la comparación directo en AWS
+Para la comparativa con AWS se toman como referencia ...
+Instancia AWS:
+
+| Parámetro | Valor |
+|---|---|
+| Tipo de instancia | `[INSERTAR: e.g. c6i.4xlarge]` |
+| vCPUs | `[INSERTAR]` |
+| RAM | `[INSERTAR]` |
+| Precio por hora (on-demand) | `[INSERTAR USD/hr]` |
+| Horas de operación por año | 2,080 |
+| **Costo anual estimado** | `[INSERTAR USD]` |
+
+Costo anual estimado: TODO
+
+## 8.4 Conclusión comparativa TODO
+
+| Concepto | Costo anual estimado |
+|---|---|
+| Granja propia (electricidad + amortización) | `[INSERTAR]` |
+| Servicio equivalente en AWS | `[INSERTAR]` |
+| **Diferencia** | `[INSERTAR]` |
+
+Conclusión que aún falta para la comparación TODO
+
+# 9. Conclusiones
 ## Conclusión general
 
-Se desarrolló exitosamente una aplicación funcional y multiplataforma capaz de procesar imágenes BMP mediante una interfaz gráfica intuitiva.
-
-La integración entre GUI y rutinas desarrolladas en lenguaje C permitió reutilizar lógica previa y encapsularla en una experiencia amigable para el usuario.
+Se desarrolló exitosamente una aplicación distribuida y multiplataforma capaz de procesar imágenes BMP mediante una interfaz gráfica intuitiva conectada a una granja de tres equipos en red. La integración entre la GUI en Python/Qt, el coordinador MPI y las rutinas de transformación en C con OpenMP permitió construir un sistema funcional que distribuye dinámicamente la carga de trabajo entre los nodos disponibles a pesar de contar con la limitación de velocidad de transferencia de Red. 
 
 ## Conclusiones específicas
 
-- La interfaz simplifica procesos técnicos complejos.
-- OpenMP permitió acelerar transformaciones múltiples.
-- Qt Designer facilitó diseño multiplataforma.
-- La separación entre GUI y lógica interna mejora mantenimiento futuro.
+* El esquema master-worker con balance dinámico de carga garantiza que ningún nodo quede inactivo mientras existan trabajos pendientes, maximizando el aprovechamiento de los recursos de la granja.
+* La combinación de MPI entre máquinas y OpenMP dentro de cada nodo permite explotar dos niveles de paralelismo de forma simultánea, escalando tanto en número de equipos como en núcleos por equipo.
+* Qt Designer facilitó el desarrollo de una interfaz multiplataforma que abstrae toda la complejidad del sistema distribuido, ofreciendo al usuario una experiencia simple independientemente de la infraestructura subyacente.
+* La separación entre la interfaz gráfica, el coordinador MPI y las rutinas de transformación en imgTrans.h permite extender o sustituir cualquiera de las tres capas sin afectar a las demás.
+* El diálogo de progreso con ETA en tiempo real mejora significativamente la experiencia del usuario al procesar grandes volúmenes de imágenes, eliminando la incertidumbre sobre el tiempo restante de procesamiento.
+* El equipo utilizado para conectar en red a los equipos que fue un switch de cisco del laboratorio de redes limitó la transferencia de archivos generando que el proceso se retrasara para esperar los resultados de los workers. 
 
 # 8. Vídeo de la Aplicación en Funcionamiento
+El siguiente video demuestra el funcionamiento completo del sistema distribuido: carga de imágenes, configuración de reglas de transformación, ejecución del procesamiento en los tres nodos de la red y monitoreo del progreso en tiempo real.
+TODO actualizar el video
+
 [Entregable Intermedio.webm](https://github.com/user-attachments/assets/8424429d-18d3-4a1d-9a19-874ea609037b)
