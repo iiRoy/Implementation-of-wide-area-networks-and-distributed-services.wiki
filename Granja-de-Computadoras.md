@@ -146,7 +146,8 @@ Es el punto de entrada del usuario. Desde aquí se controla todo el flujo de tra
 
 <img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/1630e64c-6c4a-449d-a5c1-37d5a16c4818" />
 
-<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/dd80cf93-a8fb-4019-97cb-0b44bc8d1ce3" />
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/cb5a4658-0e1f-4b06-89c1-8673bdde3a9e" />
+
 
 ### 3.1.2 Seleccionador de imágenes
 Accesible desde el botón "Seleccionar imágenes..." de la ventana principal. Muestra la lista completa de imágenes cargadas con una casilla de verificación por cada una, permitiendo indicar cuáles deben incluirse en el procesamiento. Incluye barra deslizadora para navegar listas largas.
@@ -661,5 +662,13 @@ Se desarrolló exitosamente una aplicación distribuida y multiplataforma capaz 
 # 10. Vídeo de la Aplicación en Funcionamiento
 El siguiente video demuestra el funcionamiento completo del sistema distribuido: carga de imágenes, configuración de reglas de transformación, ejecución del procesamiento en los tres nodos de la red y monitoreo del progreso en tiempo real.
 
-
+PCB master
 https://drive.google.com/file/d/1prKjyE6mwnny-At2VXv_ZJrQwi401H01/view?usp=drive_link
+
+
+videos de los nodos tomados en paralelo durante la ejecución del programa
+PCC 
+https://drive.google.com/file/d/1zxQvClotYAvuIUVZM3DP0zT--fHzCW3P/view?usp=drive_link
+
+PCA
+https://drive.google.com/file/d/1xMJOyA-VTCdyNPBdf3zxG7ry5cpTs1YH/view?usp=drive_link
