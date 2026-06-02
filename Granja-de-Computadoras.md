@@ -662,5 +662,4 @@ Se desarrolló exitosamente una aplicación distribuida y multiplataforma capaz 
 El siguiente video demuestra el funcionamiento completo del sistema distribuido: carga de imágenes, configuración de reglas de transformación, ejecución del procesamiento en los tres nodos de la red y monitoreo del progreso en tiempo real.
 
 
-
-TODO (AGREGAR VIDEOS)
+[![Ver demostración](https://drive.google.com/file/d/1prKjyE6mwnny-At2VXv_ZJrQwi401H01/view?usp=drive_link)
