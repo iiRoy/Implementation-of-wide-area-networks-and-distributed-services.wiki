@@ -1,6 +1,5 @@
 > [!IMPORTANT]
 > Este proyecto tiene como propósito desarrollar una aplicación con interfaz gráfica que permita al usuario cargar hasta 600 imágenes BMP, seleccionar las transformciones a aplicar y distribuir el procesamiento entre múltiples equipos en red mediante MPI. Los archivos de salida se generan automáticamente con una nomenclatura que identifica la transformación aplicada. En esta wiki se documenta la relación entre los elementos visuales de la interfaz y los procesos internos del sistema distribuido. Así como una comparativa entre el sistema construido y un ecosistema equivalente para AWS.
-TODO pasos 4-6 en procesamiento y su visualización en interfaz gráfica
 
 # Abstract
 
@@ -141,7 +140,7 @@ Es el punto de entrada del usuario. Desde aquí se controla todo el flujo de tra
 * Configurar el número de hilos OpenMP por nodo.
 * Ejecutar el procesamiento distribuido vía MPI y monitorear el progreso en tiempo real.
 * Ver el tiempo total de ejecución al finalizar.
-* Acceder al submenú "Acerca de" con información del proyecto y nombres del equipo
+* Acceder al submenú "Acerca de" con información del proyecto, nombres del equipo y métricas de rendimiento.
 
 TODO (captura de ventana principal)
 
@@ -279,7 +278,7 @@ El comando completo que lanza la GUI es:
 
 Las opciones --mca btl_tcp_if_include y --mca oob_tcp_if_include fuerzan que todo el tráfico MPI use exclusivamente la interfaz de red interna, evitando que Open MPI intente comunicarse por otras interfaces como loopback o WiFi.
 
-### 3.5 check_file.sh
+## 3.5 check_file.sh
 
 Script de diagnóstico independiente que verifica que la granja esté operativa antes de lanzar el procesamiento. Debe ejecutarse después de compilar y distribuir el binario a los nodos, y antes de correr la aplicación por primera vez.
 
@@ -302,6 +301,119 @@ Si alguna librería dinámica falta (por ejemplo libmpi.so), aparece el nombre d
 `[0,0]<stdout>:pca
 [0,1]<stdout>:pcb
 [0,2]<stdout>:pcc`
+
+## 3.6 Configuración de la red y los nodos
+
+Esta sección describe los pasos necesarios para preparar la infraestructura de red antes de usar el sistema por primera vez. Se asume que los tres nodos (`pcb`, `pca`, `pcc`) están conectados físicamente mediante un switch en la red `192.168.133.0/24` y tienen CachyOS instalado.
+
+### 3.6.1 Definición de hostnames en `/etc/hosts`
+
+Editar `/etc/hosts` en **todos los nodos** para que se reconozcan entre sí por nombre:
+
+192.168.133.100   pcb
+192.168.133.101   pca
+192.168.133.102   pcc
+
+### 3.6.2 Instalación de NFS
+
+NFS permite compartir la carpeta `/mirror` del nodo master (`pcb`) con los demás nodos, de modo que todos accedan al mismo binario y archivos del proyecto.
+
+**En `pcb` (master):**
+```bash
+sudo pacman -S nfs-utils
+sudo mkdir /mirror
+echo "/mirror *(rw,sync,no_subtree_check)" | sudo tee -a /etc/exports
+sudo systemctl enable --now nfs-server
+sudo exportfs -a
+```
+
+**En `pca` y `pcc` (workers):**
+```bash
+sudo pacman -S nfs-utils
+sudo mkdir /mirror
+```
+### 3.6.3 Montaje de `/mirror` en los nodos worker
+
+**Montaje manual:**
+```bash
+# En pca:
+sudo mount pcb:/mirror /mirror
+
+# En pcc y pca:
+sudo mount pcb:/mirror /mirror
+```
+### 3.6.4 Creación del usuario `mpiu`
+
+Crear el usuario `mpiu` con el mismo UID en **todos los nodos** y asignarle `/mirror` como home:
+
+```bash
+# En todos los nodos:
+sudo useradd -m -d /mirror/mpiu -u 1500 mpiu
+```
+
+Establecer la contraseña únicamente en `pcb` (master) — al estar el home en `/mirror`, los demás nodos la reconocen automáticamente vía NFS:
+
+```bash
+# Solo en pcb:
+sudo passwd mpiu
+```
+
+Asignar ownership de `/mirror` al usuario en el master:
+```bash
+# Solo en pcb:
+sudo chown mpiu /mirror
+```
+### 3.6.5 Configuración de SSH sin contraseña
+
+Esto permite que `mpiexec` se conecte entre nodos sin intervención del usuario.
+
+**Iniciar sesión como `mpiu` en `pcb`:**
+```bash
+su - mpiu
+```
+
+**Generar par de claves RSA:**
+```bash
+ssh-keygen -t rsa
+# Aceptar ubicación por defecto (~/.ssh/id_rsa)
+```
+
+**Agregar la clave a authorized_keys:**
+```bash
+cd ~/.ssh
+cat id_rsa.pub >> authorized_keys
+```
+
+Como el home de `mpiu` está en `/mirror/mpiu` y es compartido por NFS, este paso aplica automáticamente a todos los nodos.
+
+**Verificar que funciona sin contraseña:**
+```bash
+ssh pca hostname   # debe responder: pca
+ssh pcc hostname   # debe responder: pcc
+```
+### 3.6.6 Instalación de dependencias de compilación
+
+**En `pcb` (es suficiente compilar en el master ya que `/mirror` es compartido):**
+```bash
+sudo pacman -S gcc openmp openmpi python python-pyqt6
+```
+
+**Verificar que `mpiexec` está disponible en todos los nodos:**
+```bash
+which mpiexec   # debe responder: /usr/bin/mpiexec
+which mpicc     # debe responder: /usr/bin/mpicc
+```
+### 3.6.7 Configuración del machinefile
+
+Crear el archivo `~/machinefile` en el home de `mpiu` en `pcb`:
+
+```
+pcb 16
+pca 12
+pcc 16
+```
+
+Donde el número indica la cantidad de procesos MPI que puede alojar cada nodo. Con esta configuración el sistema lanza 44 procesos en total: 1 master + 43 workers distribuidos entre los tres nodos.
 
 # 4. Arquitectura general del sistema
 El sistema se organiza en tres capas que interactúan de forma secuencial durante la ejecución.
@@ -472,7 +584,6 @@ Para la prueba realizada con 120 imágenes y 4 transformaciones por imagen (480 
 # 8. Comparativa de costo: granja propia vs AWS
 
 ## 8.1 Metodología
-TODO hacer esta comparación
 
 Para realizar una comparación justa entre el sistema distribuido propio y un servicio en la nube, se toma como referencia el rendimiento de procesadores y se extrapola a dos escenarios de hardware: la granja física del equipo y una instancia AWS equivalente.
 
@@ -520,15 +631,20 @@ Costo total anual de la granja: $14,419
 
 Costo anual estimado: $62,052.6
 
-## 8.4 Conclusión comparativa TODO
+## 8.4 Conclusión comparativa
 
 | Concepto | Costo anual estimado |
 |---|---|
-| Granja propia (electricidad + amortización) | `[INSERTAR]` |
-| Servicio equivalente en AWS | `[INSERTAR]` |
-| **Diferencia** | `[INSERTAR]` |
+| Granja propia (electricidad + amortización) | `14,419 MXN/año` |
+| Servicio equivalente en AWS | 62,052.60 MXN/año` |
+| **Diferencia** | `AWS es significativamente más costoso` |
 
-Conclusión que aún falta para la comparación TODO
+La granja propia representa un costo significativamente menor al de AWS, 
+siendo aproximadamente 4.3 veces más económica en operación anual. 
+Si bien AWS ofrece ventajas en escalabilidad y mantenimiento, para cargas 
+de trabajo predecibles y constantes como el procesamiento de imágenes en 
+lote, una granja local resulta más rentable a mediano plazo, especialmente 
+considerando que el hardware ya fue adquirido.
 
 # 9. Conclusiones
 ## Conclusión general
@@ -544,8 +660,8 @@ Se desarrolló exitosamente una aplicación distribuida y multiplataforma capaz 
 * El diálogo de progreso con ETA en tiempo real mejora significativamente la experiencia del usuario al procesar grandes volúmenes de imágenes, eliminando la incertidumbre sobre el tiempo restante de procesamiento.
 * El equipo utilizado para conectar en red a los equipos que fue un switch de cisco del laboratorio de redes limitó la transferencia de archivos generando que el proceso se retrasara para esperar los resultados de los workers. 
 
-# 8. Vídeo de la Aplicación en Funcionamiento
+# 10. Vídeo de la Aplicación en Funcionamiento
 El siguiente video demuestra el funcionamiento completo del sistema distribuido: carga de imágenes, configuración de reglas de transformación, ejecución del procesamiento en los tres nodos de la red y monitoreo del progreso en tiempo real.
-TODO actualizar el video
 
+TODO ACTUALIZAR VIDEO
 [Entregable Intermedio.webm](https://github.com/user-attachments/assets/8424429d-18d3-4a1d-9a19-874ea609037b)
