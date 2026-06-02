@@ -224,7 +224,7 @@ El sistema aprovecha dos niveles de paralelismo de forma simultánea:
 * Entre máquinas (MPI): el master distribuye jobs a los workers en distintos nodos de la red.
 * Dentro de cada máquina (OpenMP): cada worker llama a omp_set_num_threads() con el valor de --threads recibido por argumento, y las funciones de imgTrans.h paralelizan el procesamiento píxel a píxel.
 
-### 3.3.4 Uso combinado de MPI y OpenMP
+### 3.3.4 Secuencia de terminación
 
 1. El master agota la lista de jobs.
 2. A cada worker que responde, el master envía TAG_STOP.
@@ -455,9 +455,8 @@ throughput = píxeles_totales ÷ tiempo_total_segundos`
 Para la prueba realizada:
 * 120 imágenes procesadas en total
 * 4 transformaciones por imagen (1 desenfoque + 3 inversiones) → 120 lecturas + 480 escrituras = 600 operaciones totales
-* Píxeles totales: TODO falta poner la cantidad de pixeles total aún faltante
-* Tiempo total de ejecución: TODO falta poner el tiempo total de ejecución de la prueba registrada en video
-
+* Píxeles totales: 1,337,364,818 pixeles de lectura y 5,349,458,880 procesados
+* Tiempo total de ejecución: 128.7242
 ## 7.2 Resultado
 
 Para la prueba realizada con 120 imágenes y 4 transformaciones por imagen (480 jobs totales):
