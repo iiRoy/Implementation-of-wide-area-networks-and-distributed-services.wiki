@@ -142,12 +142,16 @@ Es el punto de entrada del usuario. Desde aquí se controla todo el flujo de tra
 * Ver el tiempo total de ejecución al finalizar.
 * Acceder al submenú "Acerca de" con información del proyecto, nombres del equipo y métricas de rendimiento.
 
-TODO (captura de ventana principal)
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/9879c21f-715c-4afd-96f2-2dcd2f2eaf5a" />
+
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/1630e64c-6c4a-449d-a5c1-37d5a16c4818" />
+
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/dd80cf93-a8fb-4019-97cb-0b44bc8d1ce3" /
 
 ### 3.1.2 Seleccionador de imágenes
 Accesible desde el botón "Seleccionar imágenes..." de la ventana principal. Muestra la lista completa de imágenes cargadas con una casilla de verificación por cada una, permitiendo indicar cuáles deben incluirse en el procesamiento. Incluye barra deslizadora para navegar listas largas.
 
-TODO (captura de pantalla del dialogo de seleccion de imagenes)
+<img width="460" height="350" alt="image" src="https://github.com/user-attachments/assets/7bc5c577-22f9-4ede-a0d4-804c4eac1a68" />
 
 <p alight="center">
 <img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/97c1fcbe-99fd-44a4-bca9-552c111eb13f" />
