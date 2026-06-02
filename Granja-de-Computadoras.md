@@ -146,27 +146,21 @@ Es el punto de entrada del usuario. Desde aquí se controla todo el flujo de tra
 
 <img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/1630e64c-6c4a-449d-a5c1-37d5a16c4818" />
 
-<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/dd80cf93-a8fb-4019-97cb-0b44bc8d1ce3" /
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/dd80cf93-a8fb-4019-97cb-0b44bc8d1ce3" />
 
 ### 3.1.2 Seleccionador de imágenes
 Accesible desde el botón "Seleccionar imágenes..." de la ventana principal. Muestra la lista completa de imágenes cargadas con una casilla de verificación por cada una, permitiendo indicar cuáles deben incluirse en el procesamiento. Incluye barra deslizadora para navegar listas largas.
 
-<img width="460" height="350" alt="image" src="https://github.com/user-attachments/assets/7bc5c577-22f9-4ede-a0d4-804c4eac1a68" />
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/44933832-4b80-44cf-b8ce-8806ddc08dd4" />
 
-<p alight="center">
-<img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/97c1fcbe-99fd-44a4-bca9-552c111eb13f" />
-</p>
 
-### 3.1.2 Seleccionador de colores
+
+### 3.1.3 Seleccionador de colores
 Accesible desde el botón "Seleccionar color". Permite activar o desactivar individualmente los canales Rojo, Verde y Azul, así como aplicar conversión a escala de grises. Al activar grises, los demás checkboxes cambian visualmente a gris para indicar el modo. El diálogo valida que al menos un canal RGB esté activo antes de confirmar.
 
-TODO (captura del dialogo de selección de colores)
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/0d8305f0-a499-4ecc-9eab-17b188d10329" />
 
-<p alight="center">
-<img width="600" height="460" alt="image" src="https://github.com/user-attachments/assets/ea7220fc-15ab-403d-bee3-efc548c871ac" />
-</p>
-
-### 3.1.2 Diálogo de progreso
+### 3.1.4 Diálogo de progreso
 
 Aparece automáticamente al lanzar el procesamiento y muestra en tiempo real el estado de la ejecución distribuida. Es modal pero no bloqueante: utiliza show() en lugar de exec() para que el event loop de Qt siga procesando las señales del proceso MPI. Sus elementos son:
 * Barra de progreso: avanza conforme llegan líneas FIN del stdout de mpiexec.
@@ -176,7 +170,7 @@ Aparece automáticamente al lanzar el procesamiento y muestra en tiempo real el 
 * Último evento: última línea significativa recibida del proceso MPI, por ejemplo: [rank 1][host pca] FIN output=D1_RGB_INV_HOR effect=inv value=2 tiempo=0.124731 s
 * Botón "Cancelar": envía SIGKILL al proceso mpiexec, lo que termina inmediatamente todos los workers en los nodos remotos.
 
-TODO (captura del dialogo de progreso durante la ejecución)
+<img width="1108" height="610" alt="image" src="https://github.com/user-attachments/assets/886820b3-afad-4225-b9d1-e40a10aae216" />
 
 ## 3.2 Rutinas de transformación de imagen: para_image.c e imgTrans.h
 
@@ -667,5 +661,6 @@ Se desarrolló exitosamente una aplicación distribuida y multiplataforma capaz 
 # 10. Vídeo de la Aplicación en Funcionamiento
 El siguiente video demuestra el funcionamiento completo del sistema distribuido: carga de imágenes, configuración de reglas de transformación, ejecución del procesamiento en los tres nodos de la red y monitoreo del progreso en tiempo real.
 
-TODO ACTUALIZAR VIDEO
-[Entregable Intermedio.webm](https://github.com/user-attachments/assets/8424429d-18d3-4a1d-9a19-874ea609037b)
+
+
+TODO (AGREGAR VIDEOS)
