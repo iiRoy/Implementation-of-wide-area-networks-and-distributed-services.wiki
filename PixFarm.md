@@ -1,4 +1,4 @@
-> [!IMPORTANT]
+> [!NOTE]
 > Este proyecto tiene como propósito desarrollar una aplicación con interfaz gráfica que permita al usuario cargar hasta 600 imágenes BMP, seleccionar las transformaciones a aplicar y distribuir el procesamiento entre múltiples equipos en red mediante MPI. Los archivos de salida se generan automáticamente con una nomenclatura que identifica la transformación aplicada. En esta wiki se documenta la relación entre los elementos visuales de la interfaz y los procesos internos del sistema distribuido, así como una comparativa entre el sistema construido y un ecosistema equivalente en AWS. Las métricas de rendimiento y la comparativa de costos están disponibles en el submenú "Acerca de" de la aplicación.
 
 # Abstract
