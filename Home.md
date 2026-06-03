@@ -25,4 +25,3 @@ A través de las actividades compartidas se podrá ver los avances y diferentes 
 | 1 | Abigail Pérez García |
 | 2 | Álvaro Alberto Cruz Jiménez |
 | 3 | Rodrigo López Guerra |
-| 4 | Humberto Pérez Galindo |
