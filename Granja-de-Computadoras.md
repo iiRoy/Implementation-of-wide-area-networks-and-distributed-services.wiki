@@ -114,7 +114,7 @@ Las pruebas se ejecutaron en las siguientes máquinas:
 |----|---------|-------------------|------:|---------------:|-------------------|------------|--------:|------------|
 | A | Abigail | Linux (CachyOS) | 12 | 30.59 GB | Performance | 4.6 GHz | 6 | AMD Ryzen 5 7535HS |
 | B | Rodrigo | Linux (CachyOS) | 16 | 14.86 GB | Performance | 4.79 GHz | 8 | AMD Ryzen 7 6800HS |
-| C | Álvaro | Linux (CachyOS) | 16 | 31.7 GB | Performance | 2.3 GHz | 8 | Intel i7-11800H 11 gen |
+| C | Álvaro | Linux (CachyOS) | 16 | 31.7 GB | Performance | 4.6 GHz | 8 | Intel i7-11800H 11 gen |
 
 Esto ya sugiere una base importante para interpretar resultados:
 
