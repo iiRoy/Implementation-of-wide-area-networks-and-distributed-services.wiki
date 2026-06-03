@@ -488,23 +488,11 @@ Si la configuración es correcta, se imprimirán 44 líneas con los hostnames di
 
 El sistema se organiza en tres capas que interactúan de forma secuencial durante la ejecución:
 
-```
-GUI (Python/Qt)
-     │
-     ├─── genera ──────► jobs.tsv
-     │
-     └─── lanza ───────► mpiexec
-                              │
-                    ┌─────────┴──────────┐
-                    ▼                    ▼
-             Master (rank 0)      Workers (rank 1..43)
-               pcb — coordina      pcb / pca / pcc
-                    │               OpenMP por nodo
-                    └── distribuye jobs dinámicamente
-                              │
-                              ▼
-                    Archivos BMP de salida
-```
+
+<img width="2591" height="3649" alt="DiagramaPixFarmBien" src="https://github.com/user-attachments/assets/b408169a-2f3c-4556-b7a6-383f8bbc4fdc" />
+
+
+
 
 ## 4.1 Interfaz gráfica (GUI)
 
