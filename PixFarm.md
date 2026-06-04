@@ -774,3 +774,7 @@ El siguiente video demuestra el funcionamiento completo del sistema distribuido:
 [Ver video — PCC](https://drive.google.com/file/d/1zxQvClotYAvuIUVZM3DP0zT--fHzCW3P/view?usp=drive_link)
 
 [Ver video — PCA](https://drive.google.com/file/d/1xMJOyA-VTCdyNPBdf3zxG7ry5cpTs1YH/view?usp=drive_link)
+
+# 11. Presentación de la Granja de Computadoras
+
+Esta es la presentación empleada para mostrar el proyecto: https://canva.link/1kbi307xibe0yem
